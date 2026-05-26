@@ -1,0 +1,41 @@
+{
+  "name": "fleetiq-backend",
+  "version": "2.0.0",
+  "description": "FleetIQ - Smart Car Rental with AI Features",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "seed": "node scripts/seed-admin.js",
+    "seed:demo": "node scripts/seed-demo-users.js",
+    "seed:villes": "node scripts/seed-villes.js",
+    "test": "jest --runInBand --setupFilesAfterEnv ./test/jest.setup.js",
+    "lint": "eslint .",
+    "lint:recommendation": "eslint services/recommendation/*.js scripts/vehicleClassification.js"
+  },
+  "dependencies": {
+    "axios": "^1.16.1",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^4.18.2",
+    "express-rate-limit": "^8.5.1",
+    "express-validator": "^7.0.1",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^7.8.9",
+    "morgan": "^1.10.0",
+    "node-schedule": "^2.1.1",
+    "nodemailer": "^6.9.7",
+    "socket.io": "^4.8.3",
+    "socket.io-client": "^4.8.3",
+    "swagger-ui-express": "^5.0.0",
+    "uuid": "^8.3.2",
+    "winston": "^3.11.0",
+    "yamljs": "^0.3.0"
+  },
+  "devDependencies": {
+    "jest": "30.4.2",
+    "nodemon": "^3.0.1",
+    "supertest": "7.2.2"
+  }
+}

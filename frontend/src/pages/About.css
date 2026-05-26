@@ -1,0 +1,835 @@
+/* ═══════════════════════════════════════════════════════════
+   FLEETIQ — ABOUT PAGE STYLES  ·  v4 Premium Complete Edition
+   Design moderne, thématique bleue, valeurs, avantages et avis
+   ═══════════════════════════════════════════════════════════ */
+
+/* ==================== VARIABLES DE BASE ==================== */
+:root {
+  --blue: #0047cc;
+  --blue-dark: #0035a0;
+  --blue-light: #2563eb;
+  --bleu-pastel: #7BBDE8;
+  --bleu-pastel-dark: #4E8EA2;
+
+  --emerald: #10b981;
+  --indigo: #6366f1;
+
+  --bg-page: #f4f7fc;
+  --bg-white: #ffffff;
+
+  --text-main: #0a1628;
+  --text-sub: #4b5563;
+  --text-light: #9ca3af;
+
+  --shadow-sm: 0 4px 12px rgba(0, 71, 204, 0.03);
+  --shadow-md: 0 8px 24px rgba(0, 71, 204, 0.06);
+  --shadow-lg: 0 16px 36px rgba(0, 71, 204, 0.09);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.about-page {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-white);
+  color: var(--text-main);
+  overflow-x: hidden;
+}
+
+/* ==================== 1. TOP BAR ==================== */
+.ab-topbar {
+  background: #0a1628;
+  padding: 10px 0;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ab-topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.ab-topbar-contacts {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.ab-topbar-contacts a {
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+  transition: var(--transition-smooth);
+}
+
+.ab-topbar-contacts a:hover {
+  color: #fff;
+}
+
+.ab-topbar-socials {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.ab-topbar-socials a {
+  color: rgba(255, 255, 255, 0.5);
+  display: inline-flex;
+  align-items: center;
+  transition: var(--transition-smooth);
+}
+
+.ab-topbar-socials a:hover {
+  color: var(--bleu-pastel);
+  transform: translateY(-2px);
+}
+
+/* ==================== 2. HERO BANNER (GRANDE IMAGE HÉROS) ==================== */
+.ab-hero {
+  position: relative;
+  height: 500px;
+  /* Grande hauteur comme demandée */
+  min-height: 480px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  padding: 120px 24px 60px 24px;
+  /* Espace pour s'intégrer sous la navbar */
+  background-color: #0c1524;
+}
+
+.ab-hero-bg {
+  position: absolute;
+  inset: 0;
+  /* Image de voiture de luxe de prestige (flotte AMG noire magnifique) */
+  background: url('https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=1800&q=80') center / cover no-repeat;
+  z-index: 0;
+  transform: scale(1.05);
+  animation: slowZoom 24s ease-out infinite alternate;
+}
+
+@keyframes slowZoom {
+  0% {
+    transform: scale(1.05);
+  }
+
+  100% {
+    transform: scale(1.12);
+  }
+}
+
+.ab-hero-overlay {
+  position: absolute;
+  inset: 0;
+  /* Overlay sombre transparent (noir 0.5) pour lisibilité totale */
+  background: rgba(0, 0, 0, 0.52);
+  z-index: 1;
+}
+
+.ab-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 840px;
+  width: 100%;
+  animation: heroFadeIn 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes heroFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ab-breadcrumb {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 24px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.ab-breadcrumb a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  transition: var(--transition-smooth);
+}
+
+.ab-breadcrumb a:hover {
+  color: var(--bleu-pastel);
+}
+
+.ab-breadcrumb-sep {
+  opacity: 0.4;
+  color: #ffffff;
+}
+
+.ab-hero h1 {
+  font-size: clamp(34px, 5.5vw, 54px);
+  font-weight: 800;
+  color: #ffffff;
+  /* Texte blanc sur fond sombre */
+  line-height: 1.15;
+  margin-bottom: 18px;
+  letter-spacing: -1.5px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.ab-hero p {
+  font-size: clamp(16px, 2.2vw, 19px);
+  color: rgba(255, 255, 255, 0.9);
+  /* Texte clair lisible */
+  max-width: 680px;
+  margin: 0 auto;
+  line-height: 1.6;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Bouton Découvrir Glassmorphic Premium */
+.ab-hero-discover-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff !important;
+  padding: 12px 32px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none !important;
+  margin-top: 28px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.ab-hero-discover-btn:hover {
+  background: #7BBDE8;
+  border-color: #7BBDE8;
+  box-shadow: 0 8px 24px rgba(123, 189, 232, 0.4);
+  transform: translateY(-2.5px);
+}
+
+/* ==================== CONTENEURS & ENTETES ==================== */
+.ab-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.ab-section-header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 50px;
+}
+
+.ab-eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--blue);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+  background: rgba(0, 71, 204, 0.06);
+  padding: 6px 16px;
+  border-radius: 100px;
+}
+
+.ab-section-header h2 {
+  font-size: clamp(24px, 3.5vw, 36px);
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1.25;
+  letter-spacing: -0.5px;
+}
+
+.ab-header-desc {
+  font-size: 15px;
+  color: var(--text-sub);
+  margin-top: 14px;
+  line-height: 1.6;
+}
+
+/* ==================== 3. SECTION STATISTIQUES ==================== */
+.ab-stats-section {
+  padding: 80px 0;
+  background-color: var(--bg-page);
+}
+
+.ab-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.ab-stat-card {
+  background: var(--bg-white);
+  border-radius: var(--radius-lg);
+  padding: 30px 24px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border: 1px solid rgba(0, 71, 204, 0.05);
+  transition: var(--transition-smooth);
+}
+
+.ab-stat-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(0, 71, 204, 0.2);
+}
+
+.ab-stat-card-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(0, 71, 204, 0.05);
+  color: var(--icon-color, var(--blue));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  transition: var(--transition-smooth);
+}
+
+.ab-stat-card:hover .ab-stat-card-icon {
+  background: var(--icon-color, var(--blue));
+  color: #fff;
+  transform: scale(1.1);
+}
+
+.ab-stat-card-num {
+  font-size: 34px;
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1;
+  margin-bottom: 8px;
+  letter-spacing: -0.5px;
+}
+
+.ab-stat-card-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-sub);
+  line-height: 1.4;
+}
+
+/* ==================== 4. MISSION & VISION ==================== */
+.ab-mission-vision-section {
+  padding: 100px 0;
+  background-color: var(--bg-white);
+}
+
+.ab-mission-vision-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+.ab-mv-card {
+  background: var(--bg-white);
+  border: 1.5px solid #dde4f0;
+  border-radius: var(--radius-xl);
+  padding: 40px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  gap: 24px;
+  transition: var(--transition-smooth);
+}
+
+.ab-mv-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--blue);
+}
+
+.ab-mv-card-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: var(--transition-smooth);
+}
+
+.vision-icon {
+  background: rgba(0, 71, 204, 0.06);
+  color: var(--blue);
+}
+
+.mission-icon {
+  background: rgba(123, 189, 232, 0.12);
+  color: var(--bleu-pastel);
+}
+
+.ab-mv-card:hover .vision-icon {
+  background: var(--blue);
+  color: #fff;
+}
+
+.ab-mv-card:hover .mission-icon {
+  background: var(--bleu-pastel);
+  color: #fff;
+}
+
+.ab-mv-card-body h3 {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 4px;
+}
+
+.ab-mv-subtitle {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-light);
+  margin-bottom: 16px;
+}
+
+.ab-mv-card-body p:not(.ab-mv-subtitle) {
+  font-size: 15px;
+  color: var(--text-sub);
+  line-height: 1.7;
+}
+
+/* ==================== 5. SECTION VALEURS (NEW) ==================== */
+.ab-values-section {
+  padding: 100px 0;
+  background-color: var(--bg-page);
+}
+
+.ab-values-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.ab-val-card {
+  background: var(--bg-white);
+  border-radius: var(--radius-lg);
+  padding: 40px 24px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(0, 71, 204, 0.04);
+  text-align: center;
+  transition: var(--transition-smooth);
+}
+
+.ab-val-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(0, 71, 204, 0.15);
+}
+
+.ab-val-icon-box {
+  width: 68px;
+  height: 68px;
+  border-radius: 20px;
+  background: rgba(0, 71, 204, 0.05);
+  color: var(--val-color, var(--blue));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+  transition: var(--transition-smooth);
+}
+
+.ab-val-card:hover .ab-val-icon-box {
+  background: var(--val-color, var(--blue));
+  color: #fff;
+  transform: scale(1.1) rotate(6deg);
+}
+
+.ab-val-card h3 {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 12px;
+}
+
+.ab-val-card p {
+  font-size: 14px;
+  color: var(--text-sub);
+  line-height: 1.6;
+}
+
+/* ==================== 6. POURQUOI NOUS CHOISIR (NEW) ==================== */
+.ab-why-section {
+  padding: 100px 0;
+  background-color: var(--bg-white);
+}
+
+.ab-why-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.ab-why-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.ab-why-text h2 {
+  font-size: clamp(24px, 3.5vw, 36px);
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1.25;
+  margin: 12px 0 20px;
+  letter-spacing: -0.5px;
+}
+
+.ab-why-desc {
+  font-size: 15.5px;
+  color: var(--text-sub);
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+
+.ab-why-image {
+  width: 100%;
+  height: 280px;
+  border-radius: var(--radius-lg);
+  background-size: cover;
+  background-position: center;
+  box-shadow: var(--shadow-md);
+  border: 1px solid rgba(0, 71, 204, 0.05);
+  transition: var(--transition-smooth);
+}
+
+.ab-why-image:hover {
+  transform: scale(1.02);
+  box-shadow: var(--shadow-lg);
+}
+
+.ab-advantages-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.ab-adv-item {
+  background: var(--bg-page);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  display: flex;
+  gap: 20px;
+  border: 1.5px solid transparent;
+  transition: var(--transition-smooth);
+}
+
+.ab-adv-item:hover {
+  background: var(--bg-white);
+  border-color: var(--blue);
+  box-shadow: var(--shadow-md);
+  transform: translateX(6px);
+}
+
+.ab-adv-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: var(--blue);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: var(--transition-smooth);
+}
+
+.ab-adv-item:hover .ab-adv-icon {
+  background: var(--bleu-pastel);
+  transform: scale(1.08) rotate(-4deg);
+}
+
+.ab-adv-content h3 {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+
+.ab-adv-content p {
+  font-size: 14px;
+  color: var(--text-sub);
+  line-height: 1.6;
+}
+
+/* ==================== 7. TÉMOIGNAGES (NEW) ==================== */
+.ab-testimonials-section {
+  padding: 100px 0;
+  background-color: var(--bg-page);
+}
+
+.ab-testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.ab-test-card {
+  background: var(--bg-white);
+  border-radius: var(--radius-lg);
+  padding: 40px 32px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(0, 71, 204, 0.04);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: var(--transition-smooth);
+}
+
+.ab-test-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(0, 71, 204, 0.15);
+}
+
+.ab-test-rating {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 20px;
+}
+
+.ab-test-comment {
+  font-size: 14.5px;
+  color: var(--text-sub);
+  line-height: 1.7;
+  font-style: italic;
+  margin-bottom: 24px;
+  flex-grow: 1;
+}
+
+.ab-test-user {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-top: 1px solid #eef2f9;
+  padding-top: 20px;
+}
+
+.ab-test-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-size: cover;
+  background-position: center;
+  border: 2px solid #eef2f9;
+  flex-shrink: 0;
+}
+
+.ab-test-meta h4 {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 2px;
+}
+
+.ab-test-meta p {
+  font-size: 12.5px;
+  color: var(--text-light);
+  font-weight: 500;
+}
+
+/* ==================== 8. SECTION CTA ==================== */
+.ab-cta-section {
+  padding: 0;
+  background-color: var(--bg-white);
+  width: 100%;
+  overflow: hidden;
+}
+
+.ab-cta-box {
+  position: relative;
+  min-height: 400px;
+  /* Hauteur harmonisée de la bannière */
+  width: 100%;
+  border-radius: 0;
+  /* Pas d'arrondi pour s'étendre sur toute la largeur */
+  padding: 80px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 32px;
+  box-shadow: none;
+  overflow: hidden;
+
+  /* Photo de Porsche Panamera (la même que dans votre capture d'écran !) */
+  background: url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1600&q=80") center / cover no-repeat;
+}
+
+/* Overlay sombre transparent (fond noir à 60% d'opacité) */
+.ab-cta-box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 1;
+}
+
+.ab-cta-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  width: 100%;
+}
+
+.ab-cta-content h2 {
+  font-size: clamp(26px, 4vw, 42px);
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+
+.ab-cta-content p {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.85);
+  /* Texte clair au-dessus de l'overlay */
+  line-height: 1.6;
+}
+
+.ab-cta-button {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bleu-pastel);
+  color: #fff;
+  padding: 16px 36px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(0, 71, 204, 0.2);
+  transition: var(--transition-smooth);
+}
+
+.ab-cta-button:hover {
+  background: var(--bleu-pastel-dark);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0, 71, 204, 0.35);
+}
+
+/* ==================== RESPONSIVE DESIGN ==================== */
+@media (max-width: 1024px) {
+  .ab-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .ab-mission-vision-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .ab-values-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .ab-why-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .ab-testimonials-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .ab-cta-box {
+    flex-direction: column;
+    text-align: center;
+    padding: 40px;
+  }
+
+  .ab-cta-content {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .ab-stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ab-values-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ab-testimonials-grid {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  .ab-mv-card {
+    flex-direction: column;
+    padding: 30px 24px;
+    gap: 16px;
+  }
+
+  .ab-mv-card-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+  }
+
+  .ab-mv-card-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .ab-topbar {
+    display: none;
+    /* cache la topbar sur très petit mobile */
+  }
+
+  .ab-cta-button {
+    width: 100%;
+    justify-content: center;
+  }
+}

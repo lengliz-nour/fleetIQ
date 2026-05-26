@@ -1,0 +1,867 @@
+/* ═══════════════════════════════════════════════════════════════
+   ADMIN DASHBOARD - DESKBOARD STYLE
+   Thème : Professional, Clean, Dark Sidebar, Light Body
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── 1. VARIABLES ───────────────────────────────────────────── */
+:root {
+  --sidebar-bg: #244ebf;
+  --sidebar-text: #8A99AF;
+  --sidebar-active: rgba(255, 255, 255, 0.08);
+  --sidebar-active-text: #FFFFFF;
+
+  --bg-body: #F4F7F9;
+  --bg-white: #FFFFFF;
+  --bg-section: #F8FAFC;
+  --border: #E2E8F0;
+  --border-lt: #F1F5F9;
+
+  --text-dark: #111827;
+  --text-body: #4B5563;
+  --text-muted: #9CA3AF;
+
+  --primary: #1877F2;
+  --primary-dark: #145CBF;
+  --red: #EF4444;
+  --green: #10B981;
+  --orange: #7BBDE8;
+
+  --font-main: 'Inter', system-ui, sans-serif;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+  --transition: all 0.2s ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-main);
+  background: var(--bg-body);
+  color: var(--text-dark);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── 2. LAYOUT ROOT ─────────────────────────────────────────── */
+.dash-root {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding-top: 76px;
+  /* Espace pour la barre de navigation principale */
+  overflow: hidden;
+  background: var(--bg-body);
+}
+
+.dash-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* ── 4. SIDEBAR ─────────────────────────────────────────────── */
+.dash-sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  background: var(--sidebar-bg);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 30px 20px;
+}
+
+.dash-sidebar-header {
+  margin-bottom: 24px;
+  padding: 0 10px;
+}
+
+.dash-sidebar-header h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin: 0 0 4px;
+  letter-spacing: 0.5px;
+}
+
+.dash-sidebar-header p {
+  font-size: 12px;
+  color: var(--sidebar-text);
+  margin: 0;
+}
+
+.dash-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  margin-top: 20px;
+}
+
+.dash-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  color: var(--sidebar-text);
+  font-size: 14px;
+  font-weight: 500;
+  border: none;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+  transition: var(--transition);
+}
+
+.dash-nav-item svg {
+  opacity: 0.8;
+  flex-shrink: 0;
+  stroke-width: 2px;
+}
+
+.dash-nav-item:hover {
+  background: rgba(255, 255, 255, 0.04);
+  color: #D1D5DB;
+}
+
+.dash-nav-item.active {
+  background: var(--sidebar-active);
+  color: var(--sidebar-active-text);
+  font-weight: 600;
+}
+
+.dash-nav-item.active svg {
+  opacity: 1;
+  color: var(--sidebar-active-text);
+}
+
+.nav-badge {
+  margin-left: auto;
+  background: var(--red);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  min-width: 24px;
+  text-align: center;
+}
+
+/* ── 5. MAIN CONTENT ────────────────────────────────────────── */
+.dash-main {
+  flex: 1;
+  overflow-y: auto;
+  padding: 32px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* ── 6. PAGE HEADER ─────────────────────────────────────────── */
+.page-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  background: var(--bg-white);
+  padding: 20px 30px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 10px;
+}
+
+.page-hd-left h1 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin: 0 0 4px;
+}
+
+.page-hd-sub {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.page-hd-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* ── 7. SEARCH ──────────────────────────────────────────────── */
+.search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-section);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  padding: 10px 16px;
+  transition: var(--transition);
+}
+
+.search-wrap:focus-within {
+  background: var(--bg-white);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(24, 119, 242, 0.1);
+}
+
+.search-wrap svg {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.search-wrap input {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+  color: var(--text-dark);
+  width: 240px;
+  font-family: inherit;
+}
+
+.search-wrap input::placeholder {
+  color: var(--text-muted);
+}
+
+/* ── 8. BUTTONS ─────────────────────────────────────────────── */
+.btn-primary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: inherit;
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(24, 119, 242, 0.25);
+}
+
+.btn-primary:active {
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-secondary {
+  background: var(--bg-white);
+  color: var(--text-body);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-secondary:hover {
+  background: var(--bg-section);
+  border-color: #D1D5DB;
+}
+
+.btn-icon {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  color: var(--text-muted);
+  transition: var(--transition);
+}
+
+.btn-icon:hover {
+  background: var(--bg-section);
+  color: var(--text-dark);
+}
+
+.btn-ghost {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-ghost:hover {
+  opacity: 0.8;
+}
+
+/* ── 9. KPI CARDS ───────────────────────────────────────────── */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+@media (min-width: 1280px) {
+  .kpi-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.kpi-card {
+  background: var(--bg-white);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: var(--transition);
+  border-left: 4px solid var(--accent, var(--primary));
+}
+
+.kpi-card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+.kpi-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.kpi-label {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-muted);
+  order: 1;
+}
+
+.kpi-icon-wrap {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent, var(--primary));
+  background: var(--bg-section);
+  order: 2;
+}
+
+.kpi-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1.2;
+}
+
+.kpi-sub {
+  font-size: 13px;
+  color: var(--green);
+  margin-top: 8px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ── 10. DATA CARD & TABLE ──────────────────────────────────── */
+.data-card {
+  background: var(--bg-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.section-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border-lt);
+}
+
+.section-hd-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.section-hd-count {
+  background: var(--bg-section);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: var(--radius-full);
+  margin-left: 10px;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.data-table th {
+  padding: 16px 24px;
+  text-align: left;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--bg-white);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.data-table td {
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border-lt);
+  color: var(--text-body);
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+.data-table tbody tr {
+  transition: background 0.15s;
+}
+
+.data-table tbody tr:hover {
+  background: var(--bg-section);
+}
+
+.td-ref {
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.td-money {
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+/* ── 11. STATUS PILLS ───────────────────────────────────────── */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-green {
+  background: rgba(16, 185, 129, .1);
+  color: #059669;
+}
+
+.status-amber {
+  background: rgba(245, 158, 11, .1);
+  color: #4E8EA2;
+}
+
+.status-blue {
+  background: rgba(24, 119, 242, .1);
+  color: #1877F2;
+}
+
+.status-red {
+  background: rgba(239, 68, 68, .1);
+  color: #DC2626;
+}
+
+.status-gray {
+  background: var(--bg-section);
+  color: var(--text-muted);
+}
+
+/* ── 13. EMPTY STATE ────────────────────────────────────────── */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  color: var(--text-muted);
+  gap: 16px;
+}
+
+.empty-icon {
+  opacity: 0.5;
+}
+
+.empty-state p {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* ── 14. TABLE ACTION BUTTONS ───────────────────────────────── */
+.ra-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  margin-right: 6px;
+  transition: var(--transition);
+  background: var(--bg-section);
+  color: var(--text-muted);
+}
+
+.ra-btn:hover {
+  background: var(--border);
+  color: var(--text-dark);
+}
+
+.ra-edit:hover {
+  background: rgba(24, 119, 242, .1);
+  color: var(--primary);
+}
+
+.ra-delete:hover {
+  background: rgba(239, 68, 68, .1);
+  color: var(--red);
+}
+
+.ra-confirm:hover {
+  background: rgba(16, 185, 129, .1);
+  color: var(--green);
+}
+
+/* ── 15. MODAL ──────────────────────────────────────────────── */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.modal-sheet {
+  background: var(--bg-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  width: 100%;
+  max-width: 600px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modal-hd {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border-lt);
+}
+
+.modal-hd-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  background: var(--bg-section);
+  color: var(--text-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-hd h2 {
+  flex: 1;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin: 0;
+}
+
+.modal-x {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  display: flex;
+  padding: 6px;
+  border-radius: var(--radius-sm);
+  transition: var(--transition);
+}
+
+.modal-x:hover {
+  background: var(--bg-section);
+  color: var(--text-dark);
+}
+
+.modal-bd {
+  padding: 24px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.modal-ft {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 20px 24px;
+  border-top: 1px solid var(--border-lt);
+  background: var(--bg-white);
+}
+
+/* ── 16. FORM FIELDS ────────────────────────────────────────── */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.fg {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fg-full {
+  grid-column: 1 / -1;
+}
+
+.fg label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-body);
+}
+
+.fg input,
+.fg select,
+.fg textarea {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  font-size: 14px;
+  color: var(--text-dark);
+  outline: none;
+  transition: var(--transition);
+  background: var(--bg-white);
+}
+
+.fg input:focus,
+.fg select:focus,
+.fg textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(24, 119, 242, 0.1);
+}
+
+/* ── 17. CONFIG ─────────────────────────────────────────────── */
+.config-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 32px;
+  padding: 32px;
+}
+
+.config-section {
+  background: #FAFBFC;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  transition: var(--transition);
+}
+
+.config-section:hover {
+  box-shadow: var(--shadow-sm);
+  border-color: #D1D5DB;
+}
+
+.config-section h4 {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--primary);
+  margin: 0 0 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--border-lt);
+}
+
+.config-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.config-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  padding: 12px 0;
+  border-bottom: 1px dashed var(--border-lt);
+}
+
+.config-item:last-child {
+  border-bottom: none;
+}
+
+.config-item label {
+  color: var(--text-body);
+  font-weight: 500;
+}
+
+.config-item span {
+  font-weight: 700;
+  color: var(--primary-dark);
+  background: #FFFFFF;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-lt);
+}
+
+/* ── 18. PCT BAR ────────────────────────────────────────────── */
+.pct-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pct-bar-bg {
+  flex: 1;
+  height: 6px;
+  background: var(--bg-section);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  min-width: 80px;
+}
+
+.pct-bar-fill {
+  height: 100%;
+  background: var(--primary);
+  border-radius: var(--radius-full);
+  transition: width 0.5s ease;
+}
+
+/* ── 19. LOADING / ERROR ────────────────────────────────────── */
+.dash-loading,
+.dash-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  gap: 16px;
+  color: var(--text-muted);
+}
+
+.dash-loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--border);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+/* ── 20. ANIMATIONS ─────────────────────────────────────────── */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── 21. RESPONSIVE ─────────────────────────────────────────── */
+@media (max-width: 1200px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .dash-sidebar {
+    width: 80px;
+    padding: 20px 10px;
+  }
+
+  .dash-nav-item span,
+  .nav-badge {
+    display: none;
+  }
+
+  .dash-nav-item {
+    justify-content: center;
+    padding: 12px;
+  }
+
+  .dash-nav-item svg {
+    margin: 0;
+  }
+
+  .dash-main {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .page-hd {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

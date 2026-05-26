@@ -1,0 +1,98 @@
+/* ═══════════════════════════════════════════════════════════════════ */
+/* COMPOSANT PAGINATION INTELLIGENT (SaaS Modern)                     */
+/* ═══════════════════════════════════════════════════════════════════ */
+
+.smart-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 40px;
+  padding-bottom: 20px;
+}
+
+.pagination-numbers {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pagination-btn {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  color: var(--text-muted, #64748b);
+  font-size: 14px;
+  font-weight: 500;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+/* Hover state for normal numbers */
+.pagination-btn:hover:not(:disabled):not(.active) {
+  background-color: var(--bg-section, #f1f5f9);
+  color: var(--text-dark, #1e293b);
+}
+
+/* Active Page */
+.pagination-btn.active {
+  background-color: var(--primary, #1877f2);
+  color: #ffffff;
+  border-color: var(--primary, #1877f2);
+  font-weight: 600;
+  box-shadow: 0 4px 10px rgba(24, 119, 242, 0.25);
+}
+
+/* Navigation Buttons (Prev/Next) */
+.pagination-nav {
+  background-color: #ffffff;
+  border: 1px solid var(--border-lt, #e2e8f0);
+}
+
+.pagination-nav:hover:not(:disabled) {
+  background-color: #f8f9fa;
+  border-color: #cbd5e1;
+  color: var(--primary, #1877f2);
+}
+
+.pagination-btn:disabled {
+  color: #cbd5e1;
+  cursor: not-allowed;
+  background-color: transparent;
+  border-color: transparent;
+}
+
+.pagination-nav:disabled {
+  background-color: #f8f9fa;
+  border-color: #f1f5f9;
+}
+
+.pagination-ellipsis {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  color: #94a3b8;
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .smart-pagination {
+    gap: 4px;
+  }
+  .pagination-numbers {
+    gap: 4px;
+  }
+  .pagination-btn, .pagination-ellipsis {
+    width: 32px;
+    height: 32px;
+    font-size: 13px;
+  }
+}

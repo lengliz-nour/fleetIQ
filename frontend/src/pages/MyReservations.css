@@ -1,0 +1,536 @@
+/* ═══════════════════════════════════════════════════════════════════════════════
+   MES RÉSERVATIONS — APPLICATION DE BOOKING DE PRESTIGE
+   Inspiration: Modern Booking and Banking UIs (Stripe, Airbnb)
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap');
+
+/* ── CONSTANTES GLOBALES ET ARRIÈRE-PLAN ── */
+.my-reservations.page-wrapper {
+  background-color: #f8fafc !important;
+  color: #0f172a;
+  min-height: 100vh;
+  padding-top: 110px !important;
+  padding-bottom: 120px;
+  font-family: 'Inter', sans-serif;
+}
+
+.res-container {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ── 1. EN-TÊTE AVEC COMPTEUR ── */
+.res-header-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 36px;
+}
+
+@media (max-width: 640px) {
+  .res-header-section {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+}
+
+.res-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: -0.8px;
+  margin: 0 0 6px 0;
+}
+
+.res-subtitle {
+  font-size: 15px;
+  color: #64748b;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.res-counter-badge {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 10px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.03);
+  flex-shrink: 0;
+}
+
+.counter-number {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 20px;
+  font-weight: 700;
+  color: #7BBDE8; /* Bleu pastel Accent */
+}
+
+.counter-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748b;
+  margin-top: 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ── 2. TABS DE FILTRES ANIMÉS ── */
+.res-tabs-bar {
+  border-bottom: 1px solid #e2e8f0;
+  margin-bottom: 32px;
+}
+
+.res-tabs-list {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none; /* Firefox */
+}
+
+.res-tabs-list::-webkit-scrollbar {
+  display: none; /* Chrome/Safari */
+}
+
+.res-tab-btn {
+  background: transparent;
+  border: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #64748b;
+  padding: 12px 20px;
+  position: relative;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+}
+
+.res-tab-btn:hover {
+  color: #0f172a;
+}
+
+.res-tab-btn.active {
+  color: #7BBDE8; /* Bleu pastel Accent */
+  font-weight: 700;
+}
+
+.res-tab-indicator-line {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background-color: #7BBDE8; /* Bleu pastel Accent */
+  border-radius: 10px 10px 0 0;
+}
+
+/* ── CHARGEMENT & STATUTS ── */
+.res-loader-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 80px 0;
+}
+
+.res-error-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fef2f2;
+  border: 1px solid #fee2e2;
+  color: #991b1b;
+  padding: 16px 24px;
+  border-radius: 16px;
+  font-size: 14px;
+  font-weight: 600;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.res-error-icon {
+  color: #ef4444;
+}
+
+/* ── 3. ÉTAT VIDE ÉLÉGANT (ORANGE ACCENT) ── */
+.res-empty-state-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 60px 32px;
+  text-align: center;
+  max-width: 620px;
+  margin: 0 auto;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+}
+
+.res-empty-icon-wrap {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px auto;
+}
+
+.res-empty-icon {
+  color: #7BBDE8; /* Bleu pastel Accent */
+}
+
+.res-empty-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 8px 0;
+}
+
+.res-empty-desc {
+  font-size: 14.5px;
+  color: #64748b;
+  line-height: 1.5;
+  margin: 0 0 24px 0;
+}
+
+.res-btn-explore {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background-color: #7BBDE8 !important; /* Bleu pastel Accent */
+  color: #ffffff !important;
+  font-family: 'Inter', sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 10px 24px;
+  border-radius: 10px;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(0, 71, 204, 0.15);
+  transition: all 0.2s ease;
+}
+
+.res-btn-explore:hover {
+  background-color: #4E8EA2 !important;
+  transform: translateY(-1.5px);
+  box-shadow: 0 6px 16px rgba(0, 71, 204, 0.25);
+}
+
+/* ── 4. CARTE DE RÉSERVATION (SI EXISTANTE) ── */
+.res-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.res-horizontal-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px; /* Coins arrondis 20px */
+  box-shadow: 0 4px 15px -3px rgba(15, 23, 42, 0.03), 0 2px 6px -2px rgba(15, 23, 42, 0.02); /* Ombres douces */
+  display: grid;
+  grid-template-columns: 240px 1fr 280px; /* Layout: image à gauche, infos au milieu, prix+actions à droite */
+  overflow: hidden;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.res-horizontal-card:hover {
+  transform: translateY(-4px); /* Animation subtile */
+  border-color: #cbd5e1;
+  box-shadow: 0 16px 30px -10px rgba(15, 23, 42, 0.08);
+}
+
+/* Bloc Image gauche */
+.res-card-img-block {
+  height: 100%;
+  background: #f8fafc;
+  border-right: 1px solid #f1f5f9;
+  position: relative;
+  overflow: hidden;
+}
+
+.res-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  min-height: 180px;
+}
+
+.res-card-img-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  background: #f1f5f9;
+}
+
+/* Bloc Infos Milieu */
+.res-card-info-block {
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+
+.res-card-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.res-card-vehicle-name {
+  font-size: 20px;
+  font-weight: 700; /* Titre en 700 */
+  color: #0f172a;
+  margin: 0;
+  letter-spacing: -0.5px;
+}
+
+.res-card-ref {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.res-card-meta-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.res-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  color: #475569; /* Corps en 400 */
+}
+
+.res-meta-item .meta-icon {
+  color: #7BBDE8; /* Bleu pastel Accent */
+}
+
+/* Badges de Statut Ronds */
+.res-badge-status {
+  padding: 4px 12px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.res-badge-status.badge-orange {
+  background: rgba(0, 71, 204, 0.05);
+  color: #4E8EA2;
+  border: 1px solid rgba(0, 71, 204, 0.15);
+}
+
+.res-badge-status.badge-green {
+  background: #ecfdf5;
+  color: #059669;
+  border: 1px solid #a7f3d0;
+}
+
+.res-badge-status.badge-blue {
+  background: #eff6ff;
+  color: #2563eb;
+  border: 1px solid #bfdbfe;
+}
+
+.res-badge-status.badge-gray {
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+}
+
+.res-badge-status.badge-red {
+  background: #fef2f2;
+  color: #dc2626;
+  border: 1px solid #fee2e2;
+}
+
+/* Bloc Prix + Actions Droite */
+.res-card-actions-block {
+  padding: 24px 28px;
+  background: #fafcfd;
+  border-left: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.res-price-section {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.res-price-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.res-price-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 24px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.res-currency {
+  font-size: 13px;
+  font-weight: 600;
+  color: #64748b;
+  margin-left: 2px;
+}
+
+/* Actions Buttons Grid */
+.res-actions-buttons-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.res-btn-action {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  background: #ffffff;
+  color: #334155;
+  transition: all 0.15s ease;
+}
+
+.res-btn-action:hover {
+  background: #f8fafc;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+/* Action: Voir détails */
+.res-btn-action.view {
+  border-color: #fde68a;
+  background: #fffdf5;
+  color: #b45309;
+}
+
+.res-btn-action.view:hover {
+  background: #fef3c7;
+  border-color: #7BBDE8;
+}
+
+/* Action: Télécharger facture */
+.res-btn-action.invoice {
+  background: #ffffff;
+  color: #475569;
+}
+
+.res-btn-action.invoice:hover {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+/* Action: Annuler */
+.res-btn-action.cancel {
+  background: #fff5f5;
+  border-color: #fee2e2;
+  color: #e11d48;
+}
+
+.res-btn-action.cancel:hover {
+  background: #ffe4e4;
+  border-color: #f43f5e;
+}
+
+.res-non-editable-text {
+  font-size: 11px;
+  font-weight: 600;
+  color: #94a3b8;
+  text-align: center;
+}
+
+/* ── 5. RESPONSIVE / MOBILE (IMAGE EN HAUT, COLONNE) ── */
+@media (max-width: 900px) {
+  .res-horizontal-card {
+    grid-template-columns: 1fr;
+  }
+
+  .res-card-img-block {
+    width: 100%;
+    height: 200px;
+    border-right: none;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .res-card-img {
+    min-height: auto;
+  }
+
+  .res-card-actions-block {
+    border-left: none;
+    border-top: 1px solid #e2e8f0;
+    background: #fafcfd;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+  }
+
+  .res-actions-buttons-grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px;
+    width: auto;
+  }
+
+  .res-btn-action {
+    width: auto;
+    padding: 8px 14px;
+  }
+}
+
+@media (max-width: 600px) {
+  .res-card-actions-block {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .res-actions-buttons-grid {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .res-btn-action {
+    width: 100%;
+  }
+}

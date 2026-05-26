@@ -1,0 +1,723 @@
+/**
+ * ============================================================================
+ * FleetIQ - PAGE D'AUTHENTIFICATION
+ * ============================================================================
+ * 
+ * @module AuthPage
+ * @description Styles pour les pages de connexion et d'inscription
+ *              Layout split-screen avec panneau branding à gauche
+ *              et formulaire à droite
+ * 
+ * @author FleetIQ Team
+ * @version 1.0.0
+ * @since 2024
+ * 
+ * ============================================================================
+ */
+
+/* ============================================================================
+   1. CONTENEUR PRINCIPAL - LAYOUT SPLIT-SCREEN
+   ============================================================================ */
+
+/**
+ * Conteneur principal de la page d'authentification
+ * Layout en deux colonnes égales (1fr / 1fr)
+ * Hauteur pleine viewport, fond blanc
+ * 
+ * @layout Desktop : 2 colonnes côte à côte
+ * @layout Mobile  : 1 colonne (panneau gauche masqué)
+ */
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--bg-white);
+  padding-top: var(--header-height);
+}
+
+/* ============================================================================
+   2. PANNEAU GAUCHE - BRANDING & IMAGE
+   ============================================================================ */
+
+/**
+ * Panneau gauche (branding)
+ * Dégradé de bleu marine vers bleu primaire
+ * Flex column pour organiser le contenu verticalement
+ * Position relative pour le pseudo-élément décoratif
+ * Overflow hidden pour ne pas dépasser du conteneur
+ */
+.auth-left {
+  background: linear-gradient(160deg, var(--navy) 0%, var(--primary) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+/**
+ * Élément décoratif : cercle lumineux en arrière-plan
+ * Positionné en haut à droite du panneau
+ * Effet de halo avec dégradé radial
+ * 
+ * @pseudo-element ::before
+ */
+.auth-left::before {
+  content: '';
+  position: absolute;
+  top: -100px;
+  right: -100px;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(0,163,255,0.2), transparent 65%);
+  border-radius: 50%;
+}
+
+/* ============================================================================
+   3. LOGO DU PANNEAU GAUCHE
+   ============================================================================ */
+
+/**
+ * Logo de l'application
+ * Flex row pour aligner l'icône et le texte
+ * Police display, gras, texte blanc
+ * Z-index pour passer au-dessus de l'élément décoratif
+ */
+.al-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  color: white;
+  position: relative;
+  z-index: 1;
+}
+
+/**
+ * Icône du logo
+ * Carré avec fond semi-transparent
+ * Conteneur flex pour centrer l'icône SVG
+ */
+.al-logo-icon {
+  width: 36px;
+  height: 36px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ============================================================================
+   4. CONTENU TEXTUEL DU PANNEAU GAUCHE
+   ============================================================================ */
+
+/**
+ * Conteneur du contenu textuel
+ * Z-index pour passer au-dessus des éléments décoratifs
+ */
+.al-content {
+  position: relative;
+  z-index: 1;
+}
+
+/**
+ * Titre principal du panneau gauche
+ * Grande taille, très gras, lettres resserrées
+ * Espacement négatif pour un effet moderne
+ */
+.al-title {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 800;
+  color: white;
+  line-height: 1.15;
+  letter-spacing: -0.8px;
+  margin-bottom: 14px;
+}
+
+/**
+ * Description sous le titre
+ * Blanc avec opacité pour un effet atténué
+ * Hauteur de ligne aérée pour la lisibilité
+ */
+.al-desc {
+  font-size: 15px;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.65;
+  margin-bottom: 32px;
+}
+
+/* ============================================================================
+   5. LISTE DES FONCTIONNALITÉS
+   ============================================================================ */
+
+/**
+ * Liste des fonctionnalités
+ * Flex column pour l'alignement vertical
+ */
+.al-features {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/**
+ * Élément individuel de fonctionnalité
+ * Flex row pour aligner le point et le texte
+ */
+.al-feature {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: rgba(255,255,255,0.8);
+}
+
+/**
+ * Point décoratif devant chaque fonctionnalité
+ * Petit cercle de couleur accent
+ */
+.al-feature-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--accent-light);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/**
+ * Pied de page du panneau gauche
+ * Texte très petit et très atténué
+ * Z-index pour rester au-dessus des éléments décoratifs
+ */
+.al-footer {
+  font-size: 12px;
+  color: rgba(255,255,255,0.35);
+  position: relative;
+  z-index: 1;
+}
+
+/* ============================================================================
+   6. PANNEAU DROIT - FORMULAIRE
+   ============================================================================ */
+
+/**
+ * Panneau droit contenant le formulaire
+ * Flex centrage vertical et horizontal
+ * Fond de la couleur du body
+ */
+.auth-right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 56px;
+  background: var(--bg-body);
+}
+
+/**
+ * Conteneur du formulaire
+ * Largeur fixe pour le confort de lecture
+ * Centré dans le panneau droit
+ */
+.auth-form-wrap {
+  width: 100%;
+  max-width: 420px;
+}
+
+/* ============================================================================
+   7. TITRES DU FORMULAIRE
+   ============================================================================ */
+
+/**
+ * Titre du formulaire
+ * Grand, gras, police display
+ */
+.auth-title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--text-dark);
+  letter-spacing: -0.5px;
+  margin-bottom: 6px;
+}
+
+/**
+ * Sous-titre du formulaire
+ * Texte atténué, taille standard
+ */
+.auth-subtitle {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 28px;
+}
+
+/* ============================================================================
+   8. BOUTONS DE DÉMONSTRATION (DÉMO)
+   ============================================================================ */
+
+/**
+ * Conteneur des boutons de démonstration
+ * Fond bleu très clair avec bordure pointillée
+ * Permet aux utilisateurs de tester rapidement
+ */
+.demo-btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding: 12px 14px;
+  background: rgba(0,71,204,0.06);
+  border: 1px dashed var(--border-blue);
+  border-radius: var(--radius);
+}
+
+/**
+ * Label du groupe de démonstration
+ * Texte petit, gras, non coupé
+ */
+.demo-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/**
+ * Bouton de démonstration
+ * Fond primaire, texte blanc
+ * Transition fluide au survol
+ */
+.demo-btn {
+  padding: 5px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--primary);
+  color: white;
+  border-radius: 6px;
+  transition: var(--transition);
+}
+
+/**
+ * État hover du bouton de démonstration
+ * Assombrissement de la couleur de fond
+ */
+.demo-btn:hover {
+  background: var(--primary-dark);
+}
+
+/* ============================================================================
+   9. MESSAGE D'ERREUR
+   ============================================================================ */
+
+/**
+ * Conteneur du message d'erreur
+ * Fond rouge très clair, bordure rouge atténuée
+ * Flex pour aligner l'icône et le texte
+ */
+.auth-error {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: rgba(239,68,68,0.08);
+  border: 1px solid rgba(239,68,68,0.25);
+  border-radius: var(--radius);
+  padding: 11px 14px;
+  font-size: 13.5px;
+  color: var(--red);
+  margin-bottom: 18px;
+}
+
+/* ============================================================================
+   10. FORMULAIRE & CHAMPS
+   ============================================================================ */
+
+/**
+ * Formulaire d'authentification
+ * Flex column avec espacement uniforme
+ */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+/**
+ * Ligne de formulaire à deux colonnes
+ * Utilisé pour les champs côte à côte (prénom/nom)
+ */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* ============================================================================
+   11. CHAMP MOT DE PASSE AVEC TOGGLE
+   ============================================================================ */
+
+/**
+ * Conteneur pour le champ mot de passe
+ * Position relative pour le bouton toggle
+ */
+.pw-wrap {
+  position: relative;
+}
+
+/**
+ * Champ input dans le conteneur mot de passe
+ * Padding droit supplémentaire pour laisser place au toggle
+ */
+.pw-wrap .form-input {
+  padding-right: 42px;
+}
+
+/**
+ * Bouton d'affichage/masquage du mot de passe
+ * Position absolue à droite du champ
+ * Centré verticalement avec transform
+ */
+.pw-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  padding: 2px;
+  transition: color 0.15s;
+}
+
+/**
+ * État hover du toggle
+ * Change de couleur vers le bleu primaire
+ */
+.pw-toggle:hover {
+  color: var(--primary);
+}
+
+/* ============================================================================
+   12. BOUTON DE VALIDATION
+   ============================================================================ */
+
+/**
+ * Bouton de soumission du formulaire
+ * Largeur pleine, centrage du contenu
+ */
+.auth-submit {
+  width: 100%;
+  justify-content: center;
+}
+
+/* ============================================================================
+   13. SÉPARATEUR
+   ============================================================================ */
+
+/**
+ * Séparateur avec texte "ou"
+ * Lignes horizontales de chaque côté
+ */
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--text-light);
+  margin: 4px 0;
+}
+
+/**
+ * Lignes horizontales du séparateur
+ * Créées avec les pseudo-éléments ::before et ::after
+ */
+.auth-divider::before,
+.auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ============================================================================
+   14. LIEN DE BASCULE (CONNEXION/INSCRIPTION)
+   ============================================================================ */
+
+/**
+ * Conteneur du lien de bascule
+ * Texte centré, taille standard
+ */
+.auth-switch {
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+/**
+ * Lien de bascule
+ * Couleur primaire, gras
+ */
+.auth-switch a {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/**
+ * État hover du lien de bascule
+ * Soulignement pour indiquer l'interactivité
+ */
+.auth-switch a:hover {
+  text-decoration: underline;
+}
+
+/* ============================================================================
+   15. VARIANTE POUR PAGE D'INSCRIPTION
+   ============================================================================ */
+
+/**
+ * Variante pour la page d'inscription
+ * Formulaire plus large pour accueillir plus de champs
+ */
+.auth-page-wide .auth-form-wrap {
+  max-width: 500px;
+}
+
+/* ============================================================================
+   16. RESPONSIVE DESIGN
+   ============================================================================ */
+
+/**
+ * Point de rupture : tablette/mobile (900px et moins)
+ * Passage en layout 1 colonne
+ * Panneau gauche masqué
+ * Panneau droit prend toute la largeur
+ * Fond blanc pour une meilleure lisibilité
+ */
+@media (max-width: 900px) {
+  
+  /**
+   * Passage en 1 colonne pour les deux variantes
+   */
+  .auth-page,
+  .auth-page-wide {
+    grid-template-columns: 1fr;
+  }
+  
+  /**
+   * Masquage du panneau gauche sur mobile
+   * L'espace est précieux, on privilégie le formulaire
+   */
+  .auth-left {
+    display: none;
+  }
+  
+  /**
+   * Panneau droit plein écran sur mobile
+   * Padding réduit pour plus d'espace
+   * Fond blanc pour uniformité
+   */
+  .auth-right {
+    padding: 40px 24px;
+    background: var(--bg-white);
+  }
+  
+  /**
+   * Formulaire prend toute la largeur disponible
+   */
+  .auth-form-wrap {
+    max-width: 100% !important;
+  }
+}
+
+/* ============================================================================
+   17. VARIABLES CSS UTILISÉES
+   ============================================================================ */
+   
+/**
+ * Liste des variables CSS utilisées dans ce fichier :
+ * 
+ * --bg-white      : Fond blanc
+ * --bg-body       : Fond du corps de page
+ * --navy          : Bleu marine pour le dégradé
+ * --primary       : Bleu primaire FleetIQ
+ * --primary-dark  : Bleu primaire foncé
+ * --accent-light  : Accent clair
+ * --border        : Couleur des bordures
+ * --border-blue   : Bordure bleue
+ * --text-dark     : Texte sombre
+ * --text-muted    : Texte atténué
+ * --text-light    : Texte clair
+ * --red           : Rouge pour les erreurs
+ * --radius        : Rayon de bordure standard
+ * --transition    : Transition standard
+ * --font-display  : Police d'affichage (titre)
+ */
+
+/* ============================================================================
+   18. CENTERED LOGIN CARD LAYOUT
+   ============================================================================ */
+
+.login-centered-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #e0f2fe 0%, #eff6ff 50%, #dbeafe 100%); /* Arrière-plan bleu clair dégradé */
+  padding: calc(var(--header-height) + 24px) 24px 24px;
+}
+.login-centered-card {
+  width: 100%;
+  max-width: 450px; /* Plus compact (450px) */
+  margin: 40px auto; /* Centré avec marges réduites */
+  background: var(--bg-white);
+  border-radius: 24px; /* Coins arrondis propres */
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.06), 0 8px 10px -6px rgba(0, 0, 0, 0.04); /* Ombre douce et élégante */
+  padding: 36px 32px; /* Marges intérieures réduites */
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.login-centered-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px; /* 24px sous le logo */
+}
+
+.login-centered-logo-icon {
+  width: 44px; /* Logo réduit */
+  height: 44px;
+  background: #2563eb;
+  color: white;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+.login-centered-title-wrap {
+  text-align: center;
+  margin-bottom: 24px; /* 24px sous le sous-titre */
+}
+
+.login-centered-title {
+  font-family: var(--font-display);
+  font-size: 28px; /* Titre réduit à 28px */
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 4px;
+}
+
+.login-centered-subtitle {
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+/* Espacement et taille des labels */
+.login-centered-card .form-label {
+  font-size: 12px !important; /* Labels à 12px */
+  font-weight: 600 !important;
+  color: var(--text-muted) !important;
+  margin-bottom: 6px !important;
+}
+
+/* Inputs compacts */
+.login-centered-card .form-input {
+  padding: 12px 14px 12px 38px !important; /* Padding réduit avec place pour l'icône */
+  font-size: 14px !important; /* Texte des inputs proportionné */
+  height: 44px !important; /* Hauteur propre */
+}
+
+/* Bouton principal compact */
+.login-centered-card .auth-submit {
+  padding: 12px !important; /* Padding du bouton réduit */
+  font-size: 14px !important; /* Bouton à 14px */
+  height: 44px !important; /* Hauteur propre */
+  margin-top: 12px !important; /* Marge réduite */
+}
+
+.login-row-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+  margin-bottom: 12px;
+}
+
+.login-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--text-muted);
+  cursor: pointer;
+  user-select: none;
+}
+
+.login-forgot-link {
+  font-size: 13.5px;
+  color: #2563eb;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.login-forgot-link:hover {
+  text-decoration: underline;
+}
+
+.login-demo-section {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.login-demo-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.login-demo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.login-demo-pill {
+  padding: 8px 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: rgba(37, 99, 235, 0.05);
+  color: #2563eb;
+  border: 1px solid rgba(37, 99, 235, 0.15);
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.login-demo-pill:hover {
+  background: #2563eb;
+  color: white;
+  border-color: #2563eb;
+}
+
+@media (max-width: 576px) {
+  .login-demo-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+  .login-demo-pill {
+    padding: 12px 6px !important;
+    font-size: 13px !important;
+    border-radius: 12px !important;
+  }
+}

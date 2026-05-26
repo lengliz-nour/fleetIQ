@@ -1,0 +1,724 @@
+/**
+ * FleetIQ - Styles de la page de cartographie (Map)
+ * 
+ * Fonctionnalités :
+ * - Layout principal avec sidebar + carte
+ * - Liste des agences avec statistiques
+ * - Filtres et rafraîchissement
+ * - Panneau de détail d'une agence
+ * - Responsive design
+ */
+
+/* ==================== LAYOUT PRINCIPAL ==================== */
+
+/**
+ * Page principale de la carte
+ * padding-top: espace réservé pour le header fixe
+ * min-height: 100vh pour occuper toute la hauteur
+ */
+.map-page { 
+  padding-top: var(--header-height); 
+  min-height: 100vh; 
+  display: flex; 
+  flex-direction: column; 
+}
+
+/**
+ * Layout à 2 colonnes : sidebar (360px) + carte (reste)
+ * height: occupe toute la hauteur restante (header exclu)
+ * overflow: hidden pour éviter le double scroll
+ */
+.map-layout {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  height: calc(100vh - var(--header-height));
+  overflow: hidden;
+}
+
+/* ==================== SIDEBAR (LISTE DES AGENCES) ==================== */
+
+/**
+ * Sidebar latérale gauche
+ * display: flex pour organiser le contenu verticalement
+ * border-right: séparation visuelle avec la carte
+ */
+.map-sidebar {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-white);
+  border-right: 1px solid var(--border);
+  overflow: hidden;  /* Empêche le débordement, le scroll est géré par .map-agences-list */
+}
+
+/**
+ * En-tête de la sidebar
+ * Contient le titre et le bouton de rafraîchissement
+ */
+.map-sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+/**
+ * Titre principal
+ * font-display: police personnalisée (ex: inter, poppins)
+ */
+.map-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin: 0;
+}
+
+/**
+ * Sous-titre optionnel (ex: nombre d'agences)
+ */
+.map-subtitle { 
+  font-size: 12px; 
+  color: var(--text-muted); 
+  margin: 3px 0 0; 
+}
+
+/**
+ * Bouton de rafraîchissement
+ * 34x34px, bordure arrondie, icône centrée
+ */
+.map-refresh-btn {
+  width: 34px; 
+  height: 34px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-white);
+  color: var(--text-muted);
+  display: flex; 
+  align-items: center; 
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+/* Effet au survol : bordure et icône deviennent bleues (couleur primaire) */
+.map-refresh-btn:hover { 
+  border-color: var(--primary); 
+  color: var(--primary); 
+}
+
+/**
+ * Animation de rotation pour l'icône de rafraîchissement
+ * Utilisée quand les données sont en cours de chargement
+ */
+.map-refresh-btn.spinning svg { 
+  animation: spin 0.8s linear infinite; 
+}
+
+/* Focus clavier */
+.map-refresh-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+@keyframes spin { 
+  to { transform: rotate(360deg); } 
+}
+
+/* ==================== BARRE DE STATISTIQUES ==================== */
+
+/**
+ * Barre affichant les stats globales
+ * Grille 4 colonnes égales
+ */
+.map-stats-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 12px 20px;
+  gap: 8px;
+  border-bottom: 1px solid var(--border-light);
+  background: var(--bg-section);
+}
+
+/**
+ * Chaque statistique est centrée
+ */
+.map-stat { 
+  text-align: center; 
+}
+
+/**
+ * Valeur de la statistique (ex: 24)
+ * Grande, grasse, avec la police d'affichage
+ */
+.map-stat-val { 
+  font-family: var(--font-display); 
+  font-size: 20px; 
+  font-weight: 800; 
+  line-height: 1; 
+}
+
+/**
+ * Libellé de la statistique (ex: "Agences")
+ * Petite taille, couleur atténuée
+ */
+.map-stat-label { 
+  font-size: 10px; 
+  color: var(--text-muted); 
+  margin-top: 2px; 
+  font-weight: 500; 
+}
+
+/* ==================== FILTRES ==================== */
+
+/**
+ * Conteneur des boutons de filtre
+ * flex-wrap: wrap pour s'adapter aux petits écrans
+ */
+.map-filters {
+  display: flex;
+  gap: 6px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border-light);
+  flex-wrap: wrap;
+}
+
+/**
+ * Bouton de filtre individuel
+ * border-radius: full pour un style "pill"
+ */
+.map-filter-btn {
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 600;
+  border: 1.5px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+/* Focus clavier */
+.map-filter-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* Effet au survol */
+.map-filter-btn:hover { 
+  border-color: var(--primary); 
+  color: var(--primary); 
+}
+
+/* État actif : fond bleu, texte blanc */
+.map-filter-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+/* ==================== LISTE DES AGENCES ==================== */
+
+/**
+ * Conteneur scrollable de la liste des agences
+ * flex: 1 pour prendre tout l'espace restant
+ * overflow-y: auto pour le scroll vertical
+ */
+.map-agences-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/**
+ * Message de chargement
+ */
+.map-loading { 
+  padding: 40px; 
+  text-align: center; 
+  color: var(--text-muted); 
+  font-size: 14px; 
+}
+
+/**
+ * Carte d'une agence dans la liste
+ * border-light: bordure claire par défaut
+ * border-radius-lg: coins arrondis
+ * cursor: pointer pour indiquer la cliquabilité
+ */
+.map-agence-card {
+  background: var(--bg-white);
+  border: 1.5px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+/* Focus clavier */
+.map-agence-card:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* Effet au survol */
+.map-agence-card:hover { 
+  border-color: var(--border-blue); 
+  box-shadow: var(--shadow-sm); 
+  transform: translateX(3px);  /* Léger décalage vers la droite */
+}
+
+/* Carte sélectionnée : bordure bleue et fond bleuté */
+.map-agence-card.selected { 
+  border-color: var(--primary); 
+  background: #F0F5FF; 
+}
+
+/**
+ * Ligne supérieure de la carte : nom + badge
+ */
+.mac-top { 
+  display: flex; 
+  align-items: flex-start; 
+  justify-content: space-between; 
+  gap: 8px; 
+  margin-bottom: 10px; 
+}
+
+/**
+ * Nom de l'agence
+ */
+.mac-nom { 
+  font-size: 13px; 
+  font-weight: 700; 
+  color: var(--text-dark); 
+  line-height: 1.3; 
+}
+
+/**
+ * Ville avec icône pin
+ */
+.mac-ville { 
+  display: flex; 
+  align-items: center; 
+  gap: 3px; 
+  font-size: 11px; 
+  color: var(--text-muted); 
+  margin-top: 2px; 
+}
+
+/**
+ * Badge de statut (ex: "Active", "Manque")
+ */
+.mac-badge {
+  display: inline-flex; 
+  align-items: center; 
+  gap: 4px;
+  padding: 3px 8px; 
+  border-radius: var(--radius-full);
+  font-size: 11px; 
+  font-weight: 700; 
+  white-space: nowrap; 
+  flex-shrink: 0;  /* Empêche le badge de rétrécir */
+}
+
+/**
+ * Grille des statistiques (disponibles / en cours / total)
+ * 3 colonnes égales
+ */
+.mac-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+/**
+ * Élément individuel de statistique
+ * background: bg-section pour le contraste
+ */
+.mac-stat-item {
+  display: flex; 
+  flex-direction: column; 
+  align-items: center; 
+  gap: 1px;
+  padding: 6px 4px;
+  background: var(--bg-section);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+/**
+ * Sous-texte de la statistique (ex: "/jour")
+ */
+.mac-stat-sub { 
+  font-size: 9px; 
+  color: var(--text-muted); 
+  font-weight: 400; 
+}
+
+/**
+ * Barre de progression pour le flux (taux d'occupation)
+ */
+.mac-flux-bar { 
+  height: 4px; 
+  background: var(--border-light); 
+  border-radius: 2px; 
+  overflow: hidden; 
+  margin-bottom: 6px; 
+}
+
+/**
+ * Remplissage coloré de la barre de flux
+ * width: dynamique (défini en inline style)
+ */
+.mac-flux-fill { 
+  height: 100%; 
+  border-radius: 2px; 
+  transition: width 0.6s ease;  /* Animation fluide lors du changement */
+}
+
+/**
+ * Alerte (ex: manque de véhicules)
+ * Fond rouge clair, texte rouge foncé
+ */
+.mac-alert {
+  display: flex; 
+  align-items: center; 
+  gap: 5px;
+  font-size: 11px; 
+  font-weight: 600;
+  color: #EF4444; 
+  background: #FEE2E2;
+  padding: 5px 8px; 
+  border-radius: var(--radius-sm);
+}
+
+/* ==================== LÉGENDE ==================== */
+
+/**
+ * Pied de la sidebar avec la légende des couleurs
+ */
+.map-legend {
+  padding: 14px 20px;
+  border-top: 1px solid var(--border-light);
+  background: var(--bg-section);
+}
+
+/**
+ * Titre de la légende
+ * uppercase, tracking pour un style technique
+ */
+.map-legend-title { 
+  font-size: 11px; 
+  font-weight: 700; 
+  color: var(--text-muted); 
+  text-transform: uppercase; 
+  letter-spacing: 0.06em; 
+  margin-bottom: 8px; 
+}
+
+/**
+ * Ligne de légende (couleur + libellé)
+ */
+.map-legend-item { 
+  display: flex; 
+  align-items: center; 
+  gap: 8px; 
+  font-size: 12px; 
+  color: var(--text-body); 
+  margin-bottom: 5px; 
+}
+
+/**
+ * Cercle coloré représentant une catégorie
+ */
+.map-legend-dot { 
+  width: 10px; 
+  height: 10px; 
+  border-radius: 50%; 
+  flex-shrink: 0; 
+}
+
+/**
+ * Note supplémentaire (ex: mise à jour en temps réel)
+ */
+.map-legend-note { 
+  font-size: 10px; 
+  color: var(--text-muted); 
+  margin-top: 8px; 
+  line-height: 1.5; 
+}
+
+/* ==================== CONTENEUR DE LA CARTE ==================== */
+
+/**
+ * Conteneur relatif pour la carte Leaflet
+ * flex: 1 pour prendre l'espace restant
+ */
+.map-container { 
+  position: relative; 
+  flex: 1; 
+}
+
+/**
+ * La carte Leaflet elle-même
+ * width/height: 100% pour remplir le conteneur
+ * z-index: 1 (les panneaux de détail sont au-dessus)
+ */
+.map-leaflet { 
+  width: 100%; 
+  height: 100%; 
+  z-index: 1; 
+}
+
+/* ==================== PANNEAU DE DÉTAIL ==================== */
+
+/**
+ * Panneau flottant qui apparaît quand on clique sur une agence
+ * position: absolute pour flotter au-dessus de la carte
+ * top/right: positionné en haut à droite
+ * z-index: 1000 pour être au-dessus de la carte
+ */
+.map-detail-panel {
+  position: absolute;
+  top: 16px; 
+  right: 16px;
+  width: 280px;
+  background: var(--bg-white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  z-index: 1000;
+  overflow: hidden;
+}
+
+/**
+ * En-tête du panneau de détail
+ * Contient nom, ville, bouton de fermeture
+ */
+.mdp-header {
+  display: flex; 
+  align-items: flex-start; 
+  justify-content: space-between;
+  padding: 16px 16px 12px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+/**
+ * Nom de l'agence dans le détail
+ */
+.mdp-nom { 
+  font-size: 14px; 
+  font-weight: 700; 
+  color: var(--text-dark); 
+  margin-bottom: 4px; 
+}
+
+/**
+ * Ville dans le détail
+ */
+.mdp-ville { 
+  display: flex; 
+  align-items: center; 
+  gap: 4px; 
+  font-size: 12px; 
+  color: var(--text-muted); 
+}
+
+/**
+ * Bouton de fermeture (X)
+ * Cercle gris clair avec hover plus foncé
+ */
+.mdp-close {
+  width: 24px; 
+  height: 24px;
+  display: flex; 
+  align-items: center; 
+  justify-content: center;
+  border: none; 
+  background: var(--bg-section); 
+  border-radius: 50%;
+  font-size: 12px; 
+  cursor: pointer; 
+  color: var(--text-muted);
+  flex-shrink: 0; 
+  margin-left: 8px;
+  transition: var(--transition);
+}
+
+.mdp-close:hover { 
+  background: var(--border); 
+  color: var(--text-dark); 
+}
+
+/**
+ * Corps du panneau avec padding
+ */
+.mdp-body { 
+  padding: 14px 16px; 
+}
+
+/**
+ * Badge de flux (taux d'occupation)
+ * Affiché comme un indicateur de santé
+ */
+.mdp-flux {
+  display: inline-flex; 
+  align-items: center; 
+  gap: 6px;
+  padding: 5px 12px; 
+  border-radius: var(--radius-full);
+  font-size: 12px; 
+  font-weight: 700; 
+  margin-bottom: 14px;
+}
+
+/**
+ * Grille 4 colonnes pour les stats détaillées
+ */
+.mdp-grid {
+  display: grid; 
+  grid-template-columns: repeat(4, 1fr); 
+  gap: 8px; 
+  margin-bottom: 14px;
+}
+
+/**
+ * Cellule individuelle de statistique
+ */
+.mdp-cell { 
+  text-align: center; 
+  padding: 8px 4px; 
+  background: var(--bg-section); 
+  border-radius: var(--radius-sm); 
+}
+
+/**
+ * Valeur numérique de la cellule
+ */
+.mdp-cell-val { 
+  font-family: var(--font-display); 
+  font-size: 18px; 
+  font-weight: 800; 
+  color: var(--text-dark); 
+  line-height: 1; 
+}
+
+/**
+ * Libellé de la cellule
+ */
+.mdp-cell-label { 
+  font-size: 9px; 
+  color: var(--text-muted); 
+  margin-top: 3px; 
+  font-weight: 500; 
+}
+
+/**
+ * Message d'action (alerte ou surplus)
+ * Alerte : fond rouge clair, texte rouge foncé
+ */
+.mdp-action {
+  display: flex; 
+  align-items: flex-start; 
+  gap: 8px;
+  padding: 10px 12px;
+  background: #FEE2E2; 
+  color: #991B1B;
+  border-radius: var(--radius);
+  font-size: 12px; 
+  font-weight: 500; 
+  line-height: 1.5;
+}
+
+/**
+ * Variante "surplus" : fond vert clair, texte vert foncé
+ */
+.mdp-action.surplus { 
+  background: #D1FAE5; 
+  color: #065F46; 
+}
+
+/* ==================== RESPONSIVE ==================== */
+
+/**
+ * Styles pour les écrans mobiles (< 768px)
+ * Passage en layout vertical : sidebar au-dessus, carte en dessous
+ */
+@media (max-width: 768px) {
+  /* Passage en grille 1x2 (lignes) au lieu de 2 colonnes */
+  .map-layout { 
+    grid-template-columns: 1fr; 
+    grid-template-rows: auto 1fr; 
+    height: auto; 
+  }
+  
+  /* La sidebar ne prend que 50% de la hauteur maximale */
+  .map-sidebar { 
+    max-height: 50vh; 
+  }
+  
+  /* La carte prend 60% de la hauteur de la fenêtre */
+  .map-container { 
+    height: 60vh; 
+  }
+  
+  /**
+   * Panneau de détail : occupe toute la largeur disponible
+   * margin horizontale automatique (via left/right)
+   */
+  .map-detail-panel { 
+    right: 8px; 
+    left: 8px; 
+    width: auto; 
+  }
+}
+:root {
+  /* Layout */
+  --header-height: 70px;
+
+  /* Brand */
+  --primary: #0b4cff;
+
+  /* Surfaces */
+  --bg-white: #ffffff;
+  --bg-section: #f6f8fc;
+
+  /* Borders */
+  --border: #e2e8f5;
+  --border-light: #eef3fb;
+  --border-blue: rgba(11, 76, 255, 0.22);
+
+  /* Text */
+  --text-dark: #081225;
+  --text-body: #22324f;
+  --text-muted: #5b6b86;
+
+  /* Radii */
+  --radius: 10px;
+  --radius-sm: 8px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-full: 9999px;
+
+  /* Shadows (plus modernes, moins “lourdes”) */
+  --shadow-sm: 0 6px 18px rgba(2, 12, 27, 0.06);
+  --shadow-md: 0 10px 28px rgba(2, 12, 27, 0.10);
+  --shadow-lg: 0 18px 50px rgba(2, 12, 27, 0.16);
+
+  /* Motion */
+  --transition: 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* A11y */
+  --focus-ring: 0 0 0 4px rgba(11, 76, 255, 0.18);
+}

@@ -1,0 +1,907 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   FLEETIQ — DESIGN SYSTEM PROFESSIONNEL
+   Version: 3.0 | Système de location de véhicules
+   
+   TABLE DES MATIÈRES :
+   1. IMPORTS & TYPOGRAPHIE
+   2. VARIABLES GLOBALES (COULEURS, OMBRES, ESPACEMENTS)
+   3. RESET & STYLES DE BASE
+   4. SCROLLBAR PERSONNALISÉE
+   5. LAYOUT & STRUCTURE DE PAGE
+   6. TYPOGRAPHIE (TITRES, TEXTES)
+   7. COMPOSANTS DE BOUTONS (7 VARIANTES)
+   8. COMPOSANTS DE CARTES
+   9. BADGES & INDICATEURS (6 VARIANTES)
+   10. ÉLÉMENTS DE FORMULAIRE
+   11. EN-TÊTES DE SECTION
+   12. FILTRES & TAGS
+   13. INDICATEURS DE CHARGEMENT
+   14. GRILLES & SYSTÈMES DE LAYOUT
+   15. ANIMATIONS (7 ANIMATIONS PRÊTES À L'EMPLOI)
+   16. ÉTATS GLOBAUX (LOADING, ERREUR, SUCCÈS)
+   17. RESPONSIVE DESIGN (TABLETTE, MOBILE, PETIT MOBILE)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ──────────────────────────────────────────────────────────────────────────
+   SECTION 1 — IMPORTS & POLICES DE CARACTÈRES
+   ────────────────────────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SECTION 2 — SYSTÈME DE DESIGN (VARIABLES CSS)
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root {
+  /* ────────────────────────────────────────────────────────────────────────
+     2.1 COULEURS PRINCIPALES - BLANC & BLEU
+     ──────────────────────────────────────────────────────────────────────── */
+  --primary:       #0047CC;        /* Bleu principal (marque, boutons) */
+  --primary-dark:  #0035A0;        /* Bleu foncé (hover, état actif) */
+  --primary-light: #1A5FE0;        /* Bleu clair (surlignage) */
+  --primary-ultra: #003080;        /* Bleu très foncé (contraste) */
+
+  --accent:        #00A3FF;        /* Couleur d'accent (icônes, détails) */
+  --accent-light:  #33BBFF;        /* Accent clair */
+
+  /* ────────────────────────────────────────────────────────────────────────
+     2.2 FONDS & SURFACES
+     ──────────────────────────────────────────────────────────────────────── */
+  --bg-body:       #F4F7FC;        /* Fond principal de la page */
+  --bg-white:      #FFFFFF;        /* Fond blanc pur (cartes, modales) */
+  --bg-card:       #FFFFFF;        /* Fond des cartes */
+  --bg-section:    #EEF3FB;        /* Fond alternatif des sections */
+  --bg-dark:       #03122E;        /* Fond sombre (footer, header) */
+  --bg-dark-2:     #061840;        /* Fond sombre secondaire */
+  --bg-dark-3:     #0A2255;        /* Fond sombre tertiaire */
+
+  /* ────────────────────────────────────────────────────────────────────────
+     2.3 COULEURS NAVY (POUR LES SECTIONS SOMBRES)
+     ──────────────────────────────────────────────────────────────────────── */
+  --navy:          #03122E;        /* Bleu marine principal */
+  --navy-mid:      #0A2255;        /* Bleu marine moyen */
+  --navy-light:    #1A3A70;        /* Bleu marine clair */
+
+  /* ────────────────────────────────────────────────────────────────────────
+     2.4 TEXTES
+     ──────────────────────────────────────────────────────────────────────── */
+  --text-dark:     #0A1628;        /* Texte très foncé (titres) */
+  --text-body:     #2D3A52;        /* Texte principal du corps */
+  --text-muted:    #6B7A99;        /* Texte secondaire (moins important) */
+  --text-light:    #99A8C0;        /* Texte très clair */
+  --text-white:    #FFFFFF;        /* Texte blanc */
+  --text-white-70: rgba(255,255,255,0.7);  /* Blanc semi-transparent */
+  --text-white-40: rgba(255,255,255,0.4);  /* Blanc très transparent */
+
+  /* ────────────────────────────────────────────────────────────────────────
+     2.5 BORDURES
+     ──────────────────────────────────────────────────────────────────────── */
+  --border:        #DDE4F0;        /* Bordure standard */
+  --border-light:  #EEF2F9;        /* Bordure très claire */
+  --border-blue:   rgba(0,71,204,0.2);  /* Bordure bleue semi-transparente */
+
+  /* ────────────────────────────────────────────────────────────────────────
+     2.6 COULEURS D'ÉTAT (STATUTS)
+     ──────────────────────────────────────────────────────────────────────── */
+  --green:  #10B981;               /* Succès, disponible, validé */
+  --red:    #EF4444;               /* Erreur, indisponible, supprimé */
+  --orange: #7BBDE8;               /* Bleu pastel (remplace l'orange) */
+
+  /* ────────────────────────────────────────────────────────────────────────
+     2.7 OMBRES (HIÉRARCHIE DE PROFONDEUR)
+     ──────────────────────────────────────────────────────────────────────── */
+  --shadow-sm:  0 1px 3px rgba(0,71,204,0.08), 0 1px 2px rgba(0,0,0,0.04);  /* Ombre légère */
+  --shadow-md:  0 4px 16px rgba(0,71,204,0.12), 0 2px 6px rgba(0,0,0,0.06);  /* Ombre moyenne */
+  --shadow-lg:  0 12px 40px rgba(0,71,204,0.15), 0 4px 12px rgba(0,0,0,0.08); /* Ombre forte */
+  --shadow-xl:  0 24px 60px rgba(0,71,204,0.18), 0 8px 20px rgba(0,0,0,0.1);  /* Ombre très forte */
+
+  /* ────────────────────────────────────────────────────────────────────────
+     2.8 BORDURES ARRONDIES
+     ──────────────────────────────────────────────────────────────────────── */
+  --radius-sm:  6px;              /* Petit arrondi (boutons sm) */
+  --radius:     10px;             /* Arrondi standard (champs, badges) */
+  --radius-lg:  16px;             /* Grand arrondi (cartes) */
+  --radius-xl:  24px;             /* Très grand arrondi (modales) */
+  --radius-full: 100px;           /* Arrondi complet (pills) */
+
+  /* ────────────────────────────────────────────────────────────────────────
+     2.9 TYPOGRAPHIE
+     ──────────────────────────────────────────────────────────────────────── */
+  --font-display: 'Inter', sans-serif;           /* Pour les titres (moderne) */
+  --font-body:    'Inter', sans-serif; /* Pour le corps de texte */
+
+  /* ────────────────────────────────────────────────────────────────────────
+     2.10 DIMENSIONS FIXES
+     ──────────────────────────────────────────────────────────────────────── */
+  --header-height: 68px;          /* Hauteur du header fixe */
+  --sidebar-width: 240px;         /* Largeur de la sidebar (admin) */
+
+  /* ────────────────────────────────────────────────────────────────────────
+     2.11 TRANSITIONS
+     ──────────────────────────────────────────────────────────────────────── */
+  --transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SECTION 3 — RESET & STYLES DE BASE
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Réinitialisation complète du box-sizing et des marges */
+*, *::before, *::after { 
+  margin: 0; 
+  padding: 0; 
+  box-sizing: border-box; 
+}
+
+/* Défilement fluide pour les ancres */
+html { 
+  scroll-behavior: smooth; 
+  font-size: 16px;  /* Base pour les rem */
+}
+
+/* Styles de base du corps de page */
+body {
+  font-family: var(--font-body);
+  background: var(--bg-body);
+  color: var(--text-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;    /* Améliore le rendu des polices sur Mac */
+  -moz-osx-font-smoothing: grayscale;     /* Améliore le rendu des polices sur Mac */
+}
+
+/* Suppression de la décoration des liens */
+a { 
+  text-decoration: none; 
+  color: inherit; 
+}
+
+/* Boutons avec curseur pointer par défaut */
+button { 
+  cursor: pointer; 
+  font-family: var(--font-body); 
+  border: none; 
+  background: none; 
+}
+
+/* Images responsives */
+img { 
+  max-width: 100%; 
+  display: block; 
+}
+
+/* Champs de formulaire avec police héritée */
+input, select, textarea { 
+  font-family: var(--font-body); 
+  outline: none; 
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SECTION 4 — SCROLLBAR PERSONNALISÉE (STYLE MODERNE)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Largeur fine de la scrollbar */
+::-webkit-scrollbar { 
+  width: 5px; 
+  height: 5px; 
+}
+
+/* Piste de la scrollbar */
+::-webkit-scrollbar-track { 
+  background: var(--bg-section); 
+}
+
+/* Curseur de la scrollbar (couleur primaire) */
+::-webkit-scrollbar-thumb { 
+  background: var(--primary); 
+  border-radius: 3px; 
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SECTION 5 — LAYOUT & STRUCTURE DE PAGE
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Conteneur principal responsive */
+.container { 
+  max-width: 1240px; 
+  margin: 0 auto; 
+  padding: 0 28px; 
+}
+
+/* Wrapper de page avec padding pour le header fixe */
+.page-wrapper { 
+  padding-top: var(--header-height); 
+  min-height: 100vh; 
+}
+
+/* Contenu interne avec espacement vertical */
+.page-inner { 
+  padding: 48px 0 72px; 
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SECTION 6 — TYPOGRAPHIE (TITRES ET TEXTES)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Extra large (hero) */
+.display-xl { 
+  font-family: var(--font-display); 
+  font-size: 56px; 
+  font-weight: 800; 
+  line-height: 1.08; 
+  letter-spacing: -1.5px; 
+}
+
+/* Large (section principale) */
+.display-lg { 
+  font-family: var(--font-display); 
+  font-size: 40px; 
+  font-weight: 800; 
+  line-height: 1.12; 
+  letter-spacing: -1px; 
+}
+
+/* Medium (sous-titres) */
+.display-md { 
+  font-family: var(--font-display); 
+  font-size: 28px; 
+  font-weight: 700; 
+  line-height: 1.2; 
+  letter-spacing: -0.5px; 
+}
+
+/* Small (petits titres) */
+.display-sm { 
+  font-family: var(--font-display); 
+  font-size: 20px; 
+  font-weight: 700; 
+  line-height: 1.3; 
+}
+
+/* Classes utilitaires de couleur */
+.text-primary-col { color: var(--primary); }
+.text-accent { color: var(--accent); }
+.text-muted { color: var(--text-muted); }
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SECTION 7 — COMPOSANTS DE BOUTONS (7 VARIANTES)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Base commune à tous les boutons */
+.btn {
+  display: inline-flex; 
+  align-items: center; 
+  gap: 7px;
+  padding: 10px 22px; 
+  border-radius: var(--radius); 
+  font-size: 14px;
+  font-weight: 600; 
+  transition: var(--transition); 
+  white-space: nowrap;
+  font-family: var(--font-body);
+}
+
+/* 1. Bouton primaire (bleu) */
+.btn-primary {
+  background: var(--primary); 
+  color: var(--text-white);
+  box-shadow: 0 2px 12px rgba(0,71,204,0.35);
+}
+.btn-primary:hover {
+  background: var(--primary-dark); 
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px rgba(0,71,204,0.45);
+}
+.btn-primary:active { 
+  transform: translateY(0); 
+}
+
+/* 2. Bouton blanc */
+.btn-white {
+  background: var(--text-white); 
+  color: var(--primary);
+  box-shadow: var(--shadow-sm);
+}
+.btn-white:hover { 
+  background: var(--bg-section); 
+  transform: translateY(-1px); 
+}
+
+/* 3. Bouton contour (outline) */
+.btn-outline {
+  background: transparent; 
+  color: var(--primary);
+  border: 1.5px solid var(--border-blue);
+}
+.btn-outline:hover { 
+  background: var(--primary); 
+  color: white; 
+  border-color: var(--primary); 
+}
+
+/* 4. Bouton contour blanc (pour fonds sombres) */
+.btn-outline-white {
+  background: transparent; 
+  color: white;
+  border: 1.5px solid rgba(255,255,255,0.35);
+}
+.btn-outline-white:hover { 
+  background: rgba(255,255,255,0.12); 
+  border-color: rgba(255,255,255,0.6); 
+}
+
+/* 5. Bouton ghost (transparent) */
+.btn-ghost { 
+  color: var(--text-muted); 
+}
+.btn-ghost:hover { 
+  color: var(--primary); 
+  background: var(--bg-section); 
+  border-radius: var(--radius); 
+}
+
+/* 6. Bouton danger (rouge) */
+.btn-danger { 
+  background: var(--red); 
+  color: white; 
+  box-shadow: 0 2px 8px rgba(239,68,68,0.3); 
+}
+.btn-danger:hover { 
+  opacity: 0.88; 
+  transform: translateY(-1px); 
+}
+
+/* Variantes de taille */
+.btn-sm { 
+  padding: 7px 16px; 
+  font-size: 13px; 
+}
+.btn-lg { 
+  padding: 13px 30px; 
+  font-size: 15px; 
+}
+.btn-xl { 
+  padding: 15px 36px; 
+  font-size: 16px; 
+}
+.btn-block { 
+  width: 100%; 
+  justify-content: center; 
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SECTION 8 — COMPOSANTS DE CARTES
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Carte de base */
+.card {
+  background: var(--bg-card); 
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg); 
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Carte avec effet hover */
+.card-hover { 
+  transition: var(--transition); 
+}
+.card-hover:hover { 
+  box-shadow: var(--shadow-lg); 
+  transform: translateY(-2px); 
+  border-color: var(--border-blue); 
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SECTION 9 — BADGES & INDICATEURS (6 VARIANTES)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Base des badges */
+.badge {
+  display: inline-flex; 
+  align-items: center; 
+  gap: 4px;
+  padding: 3px 10px; 
+  border-radius: var(--radius-full);
+  font-size: 11.5px; 
+  font-weight: 600; 
+  letter-spacing: 0.2px;
+}
+
+/* Badge bleu (information) */
+.badge-blue   { 
+  background: rgba(0,71,204,0.1);  
+  color: var(--primary); 
+}
+
+/* Badge vert (succès, disponible) */
+.badge-green  { 
+  background: rgba(16,185,129,0.1); 
+  color: var(--green); 
+}
+
+/* Badge rouge (erreur, indisponible) */
+.badge-red    { 
+  background: rgba(239,68,68,0.1);  
+  color: var(--red); 
+}
+
+/* Badge orange (attention, en attente) */
+.badge-orange { 
+  background: rgba(245,158,11,0.1); 
+  color: var(--orange); 
+}
+
+/* Badge gris (neutre) */
+.badge-gray   { 
+  background: var(--bg-section);    
+  color: var(--text-muted); 
+}
+
+/* Badge navy (sur fond sombre) */
+.badge-navy   { 
+  background: var(--navy); 
+  color: white; 
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SECTION 10 — ÉLÉMENTS DE FORMULAIRE
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Groupe de formulaire (label + input) */
+.form-group { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 6px; 
+}
+
+/* Label de formulaire */
+.form-label { 
+  font-size: 13px; 
+  font-weight: 600; 
+  color: var(--text-body); 
+}
+
+/* Champ de saisie standard */
+.form-input {
+  background: var(--bg-white); 
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius); 
+  padding: 10px 14px; 
+  font-size: 14px;
+  color: var(--text-dark); 
+  transition: var(--transition); 
+  width: 100%;
+}
+
+/* État focus des champs */
+.form-input:focus { 
+  border-color: var(--primary); 
+  box-shadow: 0 0 0 3px rgba(0,71,204,0.1); 
+}
+
+/* Placeholder stylisé */
+.form-input::placeholder { 
+  color: var(--text-light); 
+}
+
+/* Sélecteur déroulant personnalisé */
+.form-select {
+  background: var(--bg-white); 
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius); 
+  padding: 10px 14px; 
+  font-size: 14px;
+  color: var(--text-dark); 
+  transition: var(--transition); 
+  width: 100%;
+  appearance: none;  /* Supprime le style natif */
+  cursor: pointer;
+  /* Flèche personnalisée */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B7A99' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; 
+  background-position: right 12px center;
+  padding-right: 36px;
+}
+
+/* État focus du sélecteur */
+.form-select:focus { 
+  border-color: var(--primary); 
+  box-shadow: 0 0 0 3px rgba(0,71,204,0.1); 
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SECTION 11 — EN-TÊTES DE SECTION
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Badge "survol" ou indicateur de section */
+.section-eyebrow {
+  display: inline-flex; 
+  align-items: center; 
+  gap: 6px;
+  font-size: 12px; 
+  font-weight: 700; 
+  letter-spacing: 1.5px;
+  text-transform: uppercase; 
+  color: var(--primary); 
+  margin-bottom: 10px;
+}
+
+/* Ligne décorative avant le texte */
+.section-eyebrow::before {
+  content: ''; 
+  width: 18px; 
+  height: 2px; 
+  background: var(--primary); 
+  border-radius: 2px;
+}
+
+/* Titre de section principal */
+.section-title {
+  font-family: var(--font-display); 
+  font-size: 32px; 
+  font-weight: 800;
+  color: var(--text-dark); 
+  letter-spacing: -0.7px; 
+  line-height: 1.15;
+}
+
+/* Titre de section petit */
+.section-title-sm {
+  font-family: var(--font-display); 
+  font-size: 22px; 
+  font-weight: 700;
+  color: var(--text-dark); 
+  letter-spacing: -0.3px;
+}
+
+/* Sous-titre de section */
+.section-sub { 
+  font-size: 16px; 
+  color: var(--text-muted); 
+  margin-top: 10px; 
+  line-height: 1.7; 
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SECTION 12 — FILTRES & TAGS (COMPOSANTS INTERACTIFS)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Séparateur horizontal */
+.divider { 
+  height: 1px; 
+  background: var(--border); 
+  margin: 20px 0; 
+}
+
+/* Tag/pill pour les filtres */
+.tag {
+  padding: 6px 14px; 
+  border-radius: var(--radius-full); 
+  font-size: 13px;
+  font-weight: 500; 
+  border: 1.5px solid var(--border); 
+  background: var(--bg-white);
+  color: var(--text-muted); 
+  cursor: pointer; 
+  transition: var(--transition);
+}
+
+/* État hover du tag */
+.tag:hover { 
+  border-color: var(--primary); 
+  color: var(--primary); 
+}
+
+/* État actif du tag */
+.tag.active { 
+  background: var(--primary); 
+  border-color: var(--primary); 
+  color: white; 
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SECTION 13 — INDICATEURS DE CHARGEMENT (SPINNERS)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Spinner standard (bleu) */
+.spinner {
+  display: inline-block; 
+  width: 18px; 
+  height: 18px;
+  border: 2px solid rgba(0,71,204,0.2); 
+  border-top-color: var(--primary);
+  border-radius: 50%; 
+  animation: spin 0.65s linear infinite;
+}
+
+/* Spinner blanc (pour fonds sombres) */
+.spinner-white {
+  border-color: rgba(255,255,255,0.3); 
+  border-top-color: white;
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SECTION 14 — GRILLES & SYSTÈMES DE LAYOUT
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Grille 2 colonnes */
+.grid-2 { 
+  display: grid; 
+  grid-template-columns: repeat(2, 1fr); 
+  gap: 20px; 
+}
+
+/* Grille 3 colonnes */
+.grid-3 { 
+  display: grid; 
+  grid-template-columns: repeat(3, 1fr); 
+  gap: 20px; 
+}
+
+/* Grille 4 colonnes */
+.grid-4 { 
+  display: grid; 
+  grid-template-columns: repeat(4, 1fr); 
+  gap: 20px; 
+}
+
+/* Surface avec fond blanc et bordure */
+.surface { 
+  background: var(--bg-white); 
+  border: 1px solid var(--border); 
+  border-radius: var(--radius-lg); 
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SECTION 15 — ANIMATIONS (7 ANIMATIONS PRÊTES À L'EMPLOI)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Animation d'apparition vers le haut */
+@keyframes fadeUp   { 
+  from { opacity: 0; transform: translateY(16px); } 
+  to { opacity: 1; transform: translateY(0); } 
+}
+
+/* Animation d'apparition simple */
+@keyframes fadeIn   { 
+  from { opacity: 0; } 
+  to { opacity: 1; } 
+}
+
+/* Animation de rotation (pour spinners) */
+@keyframes spin     { 
+  to { transform: rotate(360deg); } 
+}
+
+/* Animation de pulsation */
+@keyframes pulse    { 
+  0%, 100% { opacity: 1; } 
+  50% { opacity: 0.45; } 
+}
+
+/* Animation d'apparition latérale */
+@keyframes slideIn  { 
+  from { opacity: 0; transform: translateX(-16px); } 
+  to { opacity: 1; transform: translateX(0); } 
+}
+
+/* Animation de brillance (skeleton loader) */
+@keyframes shimmer  { 
+  0% { background-position: -400px 0; } 
+  100% { background-position: 400px 0; } 
+}
+
+/* Animation de zoom */
+@keyframes scaleIn  { 
+  from { opacity: 0; transform: scale(0.95); } 
+  to { opacity: 1; transform: scale(1); } 
+}
+
+/* Animation d'apparition vers le bas (fermeture) */
+@keyframes fadeDown { 
+  from { opacity: 1; transform: translateY(0); } 
+  to { opacity: 0; transform: translateY(8px); } 
+}
+
+/* Classes utilitaires d'animations */
+.fade-up { 
+  animation: fadeUp 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards; 
+}
+.fade-in { 
+  animation: fadeIn 0.3s ease forwards; 
+}
+.slide-in { 
+  animation: slideIn 0.35s ease forwards; 
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SECTION 16 — ÉTATS GLOBAUX (LOADING, ERREUR, SUCCÈS)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Overlay de chargement global */
+.loading-overlay {
+  position: fixed; 
+  inset: 0; 
+  background: rgba(255,255,255,0.85);
+  display: flex; 
+  align-items: center; 
+  justify-content: center;
+  z-index: 9990; 
+  backdrop-filter: blur(4px);  /* Effet de verre dépoli */
+}
+
+/* Bannière d'erreur globale */
+.error-banner {
+  background: rgba(239,68,68,0.08); 
+  border: 1px solid rgba(239,68,68,0.3);
+  border-radius: var(--radius); 
+  padding: 12px 16px;
+  display: flex; 
+  align-items: center; 
+  gap: 10px;
+  color: var(--red); 
+  font-size: 14px; 
+  margin: 12px 0;
+}
+
+/* Bannière de succès globale */
+.success-banner {
+  background: rgba(16,185,129,0.08); 
+  border: 1px solid rgba(16,185,129,0.3);
+  border-radius: var(--radius); 
+  padding: 12px 16px;
+  display: flex; 
+  align-items: center; 
+  gap: 10px;
+  color: var(--green); 
+  font-size: 14px; 
+  margin: 12px 0;
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SECTION 17 — RESPONSIVE DESIGN (MEDIA QUERIES)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ─── TABLETTES (≤ 1024px) ───────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  /* Réduction du nombre de colonnes */
+  .grid-4 { 
+    grid-template-columns: repeat(2, 1fr); 
+  }
+  .grid-3 { 
+    grid-template-columns: repeat(2, 1fr); 
+  }
+  
+  /* Réduction de la taille des titres */
+  .section-title { 
+    font-size: 26px; 
+  }
+}
+
+/* ─── MOBILES (≤ 768px) ──────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  /* Réduction du padding du container */
+  .container { 
+    padding: 0 20px; 
+  }
+}
+
+/* ─── PETITS MOBILES (≤ 640px) ──────────────────────────────────────────── */
+@media (max-width: 640px) {
+  /* Container avec padding réduit */
+  .container { 
+    padding: 0 16px; 
+  }
+  
+  /* Toutes les grilles passent en 1 colonne */
+  .grid-2, .grid-3, .grid-4 { 
+    grid-template-columns: 1fr; 
+  }
+  
+  /* Réduction des tailles de police */
+  .section-title { 
+    font-size: 22px; 
+  }
+  .display-xl { 
+    font-size: 36px; 
+  }
+}
+
+/* ─── TRÈS PETITS MOBILES (≤ 480px) ─────────────────────────────────────── */
+@media (max-width: 480px) {
+  /* Padding encore plus réduit */
+  .container { 
+    padding: 0 12px; 
+  }
+  
+  /* Boutons pleine largeur sur mobile */
+  .btn, .btn-sm, .btn-lg, .btn-xl {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  /* Espacement réduit */
+  .page-inner { 
+    padding: 32px 0 48px; 
+  }
+  
+  /* Cartes avec padding réduit */
+  .card { 
+    padding: 16px; 
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   STEPPER D'ACHAT GLOBAL (PARTAGÉ)
+   ═══════════════════════════════════════════════════════════════════════════ */
+.steps {
+  display: flex;
+  gap: 0;
+  margin: 28px 0 32px;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;                    /* Chaque étape prend la même largeur */
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+  padding-bottom: 14px;
+  border-bottom: 2.5px solid var(--border);
+}
+
+/* Étape active (en cours) */
+.step.active {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+/* Étape terminée */
+.step.done {
+  color: var(--green);
+  border-color: var(--green);
+}
+
+/* Numéro de l'étape (cercle) */
+.step-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--bg-section);
+  border: 2px solid currentColor;  /* Bordure de la couleur du texte */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* Cercle rempli pour les étapes active ou terminée */
+.step.active .step-num {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+.step.done .step-num {
+  background: var(--green);
+  color: white;
+  border-color: var(--green);
+}

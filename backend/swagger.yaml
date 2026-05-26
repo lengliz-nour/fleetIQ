@@ -1,0 +1,655 @@
+openapi: 3.0.3
+info:
+  title: FleetIQ API
+  description: |
+    API RESTful pour la plateforme intelligente de location de voitures FleetIQ.
+    
+    ## Authentification
+    Toutes les routes protégées nécessitent un token JWT Bearer :
+    `Authorization: Bearer <token>`
+    
+    ## Rôles
+    - **client** : peut réserver, consulter ses réservations, déclarer incidents
+    - **admin** : gestion complète de la flotte, réservations, agences
+    - **superadmin** : tous les droits admin + gestion des admins
+    
+    ## Devise
+    Tous les montants sont en **TND (Dinar Tunisien)**
+  version: 3.0.0
+  contact:
+    name: FleetIQ PFE
+    email: fleetiq@pfe.tn
+
+servers:
+  - url: http://localhost:5000/api
+    description: Développement local
+
+tags:
+  - name: Auth
+    description: Authentification et gestion du profil
+  - name: Véhicules
+    description: Catalogue et recommandations IA
+  - name: Réservations
+    description: Gestion complète des réservations
+  - name: Paiement
+    description: Traitement des paiements (simulation Konnect-ready)
+  - name: Incidents
+    description: Déclaration et suivi des incidents
+  - name: Agences
+    description: Réseau des agences FleetIQ
+  - name: Relocation
+    description: Smart Relocation — rééquilibrage intelligent
+  - name: Stats
+    description: Tableau de bord admin et analytics IA
+
+# ══════════════════════════════════════════════════════════════════
+# PATHS
+# ══════════════════════════════════════════════════════════════════
+paths:
+
+  # ── AUTH ──────────────────────────────────────────────────────
+  /auth/register:
+    post:
+      tags: [Auth]
+      summary: Créer un compte client
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [nom, prenom, email]
+              properties:
+                nom:        { type: string, example: "Ben Ali" }
+                prenom:     { type: string, example: "Sami" }
+                email:      { type: string, format: email, example: "sami@email.com" }
+                motDePasse: { type: string, minLength: 6, example: "motdepasse123" }
+                telephone:  { type: string, example: "+216 55 123 456" }
+                numPermis:  { type: string, example: "TN-123456" }
+      responses:
+        '201':
+          description: Compte créé
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AuthResponse' }
+        '400':
+          description: Email déjà utilisé ou données invalides
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '429':
+          description: Trop de tentatives (rate limiting)
+
+  /auth/login:
+    post:
+      tags: [Auth]
+      summary: Se connecter
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, motDePasse]
+              properties:
+                email:      { type: string, format: email, example: "sami@email.com" }
+                motDePasse: { type: string, example: "motdepasse123" }
+      responses:
+        '200':
+          description: Connexion réussie
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AuthResponse' }
+        '401':
+          description: Email ou mot de passe incorrect
+
+  /auth/me:
+    get:
+      tags: [Auth]
+      summary: Profil de l'utilisateur connecté
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200':
+          description: Profil utilisateur
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success: { type: boolean }
+                  user:    { $ref: '#/components/schemas/User' }
+
+  /auth/profile:
+    put:
+      tags: [Auth]
+      summary: Mettre à jour son profil
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nom:       { type: string }
+                prenom:    { type: string }
+                telephone: { type: string }
+      responses:
+        '200':
+          description: Profil mis à jour
+
+  # ── VÉHICULES ─────────────────────────────────────────────────
+  /vehicules:
+    get:
+      tags: [Véhicules]
+      summary: Lister les véhicules (avec filtres)
+      parameters:
+        - in: query
+          name: ville
+          schema: { type: string }
+          description: Filtrer par ville de l'agence
+        - in: query
+          name: categorie
+          schema:
+            type: string
+            enum: [economique, compacte, SUV, luxe, utilitaire]
+        - in: query
+          name: statut
+          schema:
+            type: string
+            enum: [disponible, reserve, en_maintenance, hors_service]
+        - in: query
+          name: agence
+          schema: { type: string }
+          description: ID MongoDB de l'agence
+      responses:
+        '200':
+          description: Liste des véhicules
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success: { type: boolean }
+                  count:   { type: integer }
+                  data:    { type: array, items: { $ref: '#/components/schemas/Vehicule' } }
+
+    post:
+      tags: [Véhicules]
+      summary: Ajouter un véhicule (admin)
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/VehiculeInput' }
+      responses:
+        '201':
+          description: Véhicule créé
+
+  /vehicules/recommandations:
+    get:
+      tags: [Véhicules]
+      summary: Recommandations IA (scoring multi-critères)
+      description: |
+        **Algorithme de scoring:**
+        
+        `Score = (Rating × 2) - (Prix × 0.01) + Bonus Budget + Bonus Catégorie`
+        
+        - Budget respecté : +1.5
+        - Catégorie préférée : +2.0  
+        - +20% au-dessus budget : -2.0
+        
+        Si l'utilisateur est connecté, l'algorithme analyse ses 5 dernières réservations 
+        pour détecter sa catégorie préférée et son budget moyen.
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: query
+          name: ville
+          schema: { type: string }
+        - in: query
+          name: dateDebut
+          schema: { type: string, format: date }
+        - in: query
+          name: dateFin
+          schema: { type: string, format: date }
+        - in: query
+          name: categorie
+          schema: { type: string }
+        - in: query
+          name: budget
+          schema: { type: number }
+          description: Budget journalier max (TND)
+      responses:
+        '200':
+          description: Véhicules recommandés avec scores IA
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success: { type: boolean }
+                  count:   { type: integer }
+                  data:
+                    type: array
+                    items:
+                      allOf:
+                        - { $ref: '#/components/schemas/Vehicule' }
+                        - type: object
+                          properties:
+                            scoreRecommandation: { type: number, example: 8.5 }
+                            prixEffectif:        { type: number, example: 144 }
+                            isPrixDynamique:     { type: boolean }
+
+  /vehicules/{id}:
+    get:
+      tags: [Véhicules]
+      summary: Détails d'un véhicule
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Détails du véhicule
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success: { type: boolean }
+                  data:    { $ref: '#/components/schemas/Vehicule' }
+        '404':
+          description: Véhicule non trouvé
+
+    put:
+      tags: [Véhicules]
+      summary: Modifier un véhicule (admin)
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path; name: id; required: true; schema: { type: string }
+      requestBody:
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/VehiculeInput' }
+      responses:
+        '200':
+          description: Véhicule mis à jour
+
+    delete:
+      tags: [Véhicules]
+      summary: Supprimer un véhicule (admin)
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Véhicule supprimé
+
+  # ── RÉSERVATIONS ──────────────────────────────────────────────
+  /reservations:
+    post:
+      tags: [Réservations]
+      summary: Créer une réservation (client)
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [vehiculeId, dateDebut, dateFin]
+              properties:
+                vehiculeId:     { type: string, description: "ID MongoDB du véhicule" }
+                dateDebut:      { type: string, format: date, example: "2026-05-01" }
+                dateFin:        { type: string, format: date, example: "2026-05-05" }
+                agenceDepartId: { type: string, description: "ID agence de départ" }
+                agenceRetourId: { type: string, description: "ID agence de retour (one-way si différent)" }
+                notes:          { type: string, maxLength: 500 }
+      responses:
+        '201':
+          description: Réservation créée
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success: { type: boolean }
+                  data:    { $ref: '#/components/schemas/Reservation' }
+        '400':
+          description: Données invalides ou véhicule non disponible
+
+    get:
+      tags: [Réservations]
+      summary: "Lister les réservations (admin: toutes, client: les siennes)"
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200':
+          description: Liste des réservations
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success: { type: boolean }
+                  count:   { type: integer }
+                  data:    { type: array, items: { $ref: '#/components/schemas/Reservation' } }
+
+  /reservations/{id}/paiement:
+    post:
+      tags: [Paiement]
+      summary: Effectuer un paiement
+      description: |
+        Traitement du paiement pour une réservation.
+        
+        **Méthodes disponibles:**
+        - `carte` : Simulation paiement carte (Stripe-ready)
+        - `virement` : Virement bancaire
+        - `especes` : Paiement en espèces à l'agence
+        - `konnect` : Intégration Konnect (Tunisie) — architecture prête
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [methode]
+              properties:
+                methode:
+                  type: string
+                  enum: [carte, virement, especes, konnect]
+      responses:
+        '201':
+          description: Paiement traité, réservation confirmée
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success: { type: boolean }
+                  data:    { $ref: '#/components/schemas/Paiement' }
+
+  /reservations/{id}/annuler:
+    put:
+      tags: [Réservations]
+      summary: Annuler une réservation
+      description: |
+        **Politique de remboursement:**
+        - >7 jours avant : 100% remboursé
+        - 3-7 jours : 75%
+        - 1-3 jours : 50%
+        - <1 jour : 25%
+        - Jour J : 0%
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Réservation annulée avec taux de remboursement
+
+  /reservations/{id}/valider-retour:
+    put:
+      tags: [Réservations]
+      summary: Valider le retour du véhicule (admin)
+      description: |
+        - Marque la réservation comme terminée
+        - Libère le véhicule (statut → disponible)
+        - Crédite les points fidélité (1 pt / 10 TND)
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Retour validé, points crédités
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:      { type: boolean }
+                  data:         { $ref: '#/components/schemas/Reservation' }
+                  pointsGagnes: { type: integer, example: 48 }
+
+  # ── INCIDENTS ─────────────────────────────────────────────────
+  /incidents:
+    post:
+      tags: [Incidents]
+      summary: Déclarer un incident (client)
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [vehiculeId, reservationId, type, description]
+              properties:
+                vehiculeId:    { type: string }
+                reservationId: { type: string }
+                type:
+                  type: string
+                  enum: [accident, panne, rayure, autre]
+                description:
+                  type: string
+                  minLength: 10
+                  maxLength: 1000
+      responses:
+        '201':
+          description: Incident déclaré
+
+    get:
+      tags: [Incidents]
+      summary: "Lister les incidents (admin: tous, client: les siens)"
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200':
+          description: Liste des incidents
+
+  # ── AGENCES ───────────────────────────────────────────────────
+  /agences:
+    get:
+      tags: [Agences]
+      summary: Lister toutes les agences
+      responses:
+        '200':
+          description: Liste des agences
+
+  /agences/villes:
+    get:
+      tags: [Agences]
+      summary: Liste des villes disponibles
+      responses:
+        '200':
+          description: Tableau des noms de villes
+
+  # ── RELOCATION ────────────────────────────────────────────────
+  /relocations/suggest-return:
+    get:
+      tags: [Relocation]
+      summary: Suggestions Smart Relocation pour le client
+      description: Retourne des offres de relocation (réduction si le client accepte de ramener à une agence en déficit)
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200':
+          description: Suggestions de relocation avec réductions
+
+  /relocation/stats:
+    get:
+      tags: [Relocation]
+      summary: Statistiques relocation (admin)
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200':
+          description: Stats surplus/déficits par agence
+
+  /relocations/generer:
+    post:
+      tags: [Relocation]
+      summary: Générer les missions de relocation (admin)
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200':
+          description: Missions générées
+
+  # ── STATS ─────────────────────────────────────────────────────
+  /stats/dashboard:
+    get:
+      tags: [Stats]
+      summary: Tableau de bord admin (KPIs + graphiques)
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200':
+          description: Données du dashboard
+
+  /stats/ai-dashboard:
+    get:
+      tags: [Stats]
+      summary: Dashboard IA — pricing dynamique + recommandations
+      description: |
+        Retourne:
+        - Historique des ajustements de prix avec facteurs détaillés
+        - Multiplicateurs par ville et par niveau de demande
+        - Top véhicules recommandés avec scores
+        - Statistiques Smart Relocation
+        - Explication transparente des algorithmes
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200':
+          description: Analytics IA complètes
+
+# ══════════════════════════════════════════════════════════════════
+# COMPONENTS
+# ══════════════════════════════════════════════════════════════════
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    AuthResponse:
+      type: object
+      properties:
+        success: { type: boolean }
+        token:   { type: string, example: "eyJhbGciOiJIUzI1NiJ9..." }
+        user:    { $ref: '#/components/schemas/User' }
+
+    User:
+      type: object
+      properties:
+        id:        { type: string }
+        nom:       { type: string }
+        prenom:    { type: string }
+        email:     { type: string, format: email }
+        role:      { type: string, enum: [client, admin, superadmin] }
+        telephone: { type: string }
+        numPermis: { type: string }
+        points:    { type: integer, example: 250, description: "Points fidélité" }
+        niveau:    { type: string, enum: [Bronze, Silver, Gold, Platinum] }
+
+    Vehicule:
+      type: object
+      properties:
+        _id:            { type: string }
+        marque:         { type: string, example: "Mercedes-Benz" }
+        modele:         { type: string, example: "E-Class" }
+        annee:          { type: integer, example: 2023 }
+        immatriculation:{ type: string, example: "TU-123-001" }
+        categorie:
+          type: string
+          enum: [economique, compacte, SUV, luxe, utilitaire]
+        carburant:
+          type: string
+          enum: [essence, diesel, electrique, hybride]
+        transmission:
+          type: string
+          enum: [manuelle, automatique]
+        tarifJour:      { type: number, example: 120, description: "Tarif de base (TND)" }
+        prixDynamique:  { type: number, example: 156, description: "Prix calculé par l'IA" }
+        statut:
+          type: string
+          enum: [disponible, reserve, en_maintenance, hors_service]
+        km:             { type: integer }
+        places:         { type: integer }
+        agence:         { $ref: '#/components/schemas/Agence' }
+
+    VehiculeInput:
+      type: object
+      required: [marque, modele, annee, tarifJour, categorie, carburant, transmission, agence, immatriculation]
+      properties:
+        marque:          { type: string }
+        modele:          { type: string }
+        annee:           { type: integer }
+        immatriculation: { type: string }
+        categorie:       { type: string, enum: [economique, compacte, SUV, luxe, utilitaire] }
+        carburant:       { type: string, enum: [essence, diesel, electrique, hybride] }
+        transmission:    { type: string, enum: [manuelle, automatique] }
+        tarifJour:       { type: number }
+        agence:          { type: string, description: "ID MongoDB de l'agence" }
+
+    Reservation:
+      type: object
+      properties:
+        _id:          { type: string }
+        client:       { $ref: '#/components/schemas/User' }
+        vehicule:     { $ref: '#/components/schemas/Vehicule' }
+        agenceDepart: { $ref: '#/components/schemas/Agence' }
+        agenceRetour: { $ref: '#/components/schemas/Agence' }
+        dateDeb:      { type: string, format: date }
+        dateFin:      { type: string, format: date }
+        statut:
+          type: string
+          enum: [en_attente, confirmee, en_cours, terminee, annulee]
+        prixBase:     { type: number }
+        fraisOneWay:  { type: number }
+        prixTotal:    { type: number }
+        isOneWay:     { type: boolean }
+        notes:        { type: string }
+
+    Paiement:
+      type: object
+      properties:
+        _id:           { type: string }
+        reservation:   { type: string }
+        montant:       { type: number }
+        methode:       { type: string, enum: [carte, virement, especes, konnect] }
+        statut:        { type: string, enum: [en_attente, paye, rembourse, echoue] }
+        transactionID: { type: string, example: "TXN-1748392847392" }
+
+    Agence:
+      type: object
+      properties:
+        _id:       { type: string }
+        nom:       { type: string, example: "FleetIQ Tunis Centre" }
+        ville:     { type: string, example: "Tunis" }
+        adresse:   { type: string }
+        telephone: { type: string }
+
+    Error:
+      type: object
+      properties:
+        success: { type: boolean, example: false }
+        message: { type: string }
+        errors:
+          type: array
+          items:
+            type: object
+            properties:
+              field:   { type: string }
+              message: { type: string }

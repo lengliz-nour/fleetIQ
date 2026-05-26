@@ -1,0 +1,343 @@
+/* ═══════════════════════════════════════════════════════════════════════════════
+   PAGE DE PAIEMENT - STYLES
+   Version claire et commentée
+════════════════════════════════════════════════════════════════════════════════ */
+
+/* ──────────────────────────────────────────────────────────────────────────────
+   CONTENEUR PRINCIPAL
+───────────────────────────────────────────────────────────────────────────────── */
+.payment-page {
+  background: var(--bg-body);
+  padding-bottom: 72px;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────────
+   GRILLE PRINCIPALE
+   Formulaire à gauche (1 fraction) / Résumé à droite (300px)
+───────────────────────────────────────────────────────────────────────────────── */
+.payment-grid {
+  display: grid;
+  grid-template-columns: 1fr 300px;  /* Formulaire + colonne résumé */
+  gap: 24px;
+  align-items: start;
+  margin-top: 28px;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────────
+   CARTES (formulaire et résumé)
+───────────────────────────────────────────────────────────────────────────────── */
+.payment-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 26px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ──────────────────────────────────────────────────────────────────────────────
+   TITRES DE SECTION
+───────────────────────────────────────────────────────────────────────────────── */
+.payment-section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 16px;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────────
+   ONGLETS DES MODES DE PAIEMENT
+   (Carte bancaire / Autre méthode)
+───────────────────────────────────────────────────────────────────────────────── */
+.method-tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.method-tab {
+  flex: 1;                       /* Chaque onglet prend la même largeur */
+  padding: 11px;
+  border: 1.5px solid var(--border);
+  background: var(--bg-white);
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.method-tab.active {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: rgba(0,71,204,0.06);
+  font-weight: 600;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────────
+   AVERTISSEMENT MODE DÉMO
+───────────────────────────────────────────────────────────────────────────────── */
+.mock-notice {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(0, 71, 204, 0.05);
+  border: 1px solid rgba(0, 71, 204, 0.15);
+  border-radius: var(--radius);
+  padding: 9px 12px;
+  font-size: 12.5px;
+  color: var(--primary);
+  margin-bottom: 18px;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────────
+   FORMULAIRE DE CARTE BANCAIRE
+───────────────────────────────────────────────────────────────────────────────── */
+.card-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.card-num-input {
+  letter-spacing: 2px;           /* Espacement pour le numéro de carte */
+  font-size: 15px !important;
+}
+
+.form-row3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;  /* Deux colonnes : date + CVV */
+  gap: 12px;
+}
+
+.pay-btn {
+  width: 100%;
+  justify-content: center;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────────
+   ZONE PAIEMENT ALTERNATIF (hors ligne, etc.)
+───────────────────────────────────────────────────────────────────────────────── */
+.alt-pay-info {
+  background: var(--bg-section);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 18px;
+  border: 1px solid var(--border);
+}
+
+.alt-pay-info h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 10px;
+}
+
+.alt-pay-info p {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────────
+   MESSAGE D'ERREUR
+───────────────────────────────────────────────────────────────────────────────── */
+.error-notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--red);
+  font-size: 13px;
+  margin-top: 12px;
+  padding: 10px 14px;
+  background: rgba(239,68,68,0.06);
+  border: 1px solid rgba(239,68,68,0.2);
+  border-radius: var(--radius);
+}
+
+/* ──────────────────────────────────────────────────────────────────────────────
+   RÉSUMÉ DE LA COMMANDE (colonne de droite)
+───────────────────────────────────────────────────────────────────────────────── */
+.sum-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--text-muted);
+  padding: 5px 0;
+}
+
+.sum-total {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-dark);
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  margin-top: 4px;
+}
+
+.sum-total span {
+  color: var(--primary);
+  font-family: var(--font-display);
+  font-size: 20px;
+}
+
+.secure-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 14px;
+}
+
+/* Résumé collant au défilement */
+.payment-summary {
+  position: sticky;
+  top: 80px;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────────
+   PAGE DE SUCCÈS (après paiement)
+───────────────────────────────────────────────────────────────────────────────── */
+.payment-success {
+  max-width: 520px;
+  margin: 80px auto 0;
+  text-align: center;
+}
+
+.success-icon {
+  color: var(--green);
+  margin-bottom: 20px;
+}
+
+.success-title {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 12px;
+}
+
+.success-desc {
+  color: var(--text-muted);
+  font-size: 15px;
+  margin-bottom: 32px;
+}
+
+.success-details {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  margin-bottom: 32px;
+  text-align: left;
+}
+
+.sd-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  font-size: 14px;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.sd-row:last-child {
+  border-bottom: none;
+}
+
+.sd-row strong {
+  color: var(--text-dark);
+  font-weight: 600;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────────
+   BOUTON RETOUR
+───────────────────────────────────────────────────────────────────────────────── */
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 500;
+  background: none;
+  border: none;
+  cursor: pointer;
+  margin-bottom: 20px;
+  padding: 6px 0;
+}
+
+.back-btn:hover {
+  color: var(--primary);
+}
+
+/* ──────────────────────────────────────────────────────────────────────────────
+   GESTION DES ERREURS DE SAISIE
+───────────────────────────────────────────────────────────────────────────────── */
+.input-error {
+  border-color: var(--red) !important;
+}
+
+.field-error {
+  color: var(--red);
+  font-size: 12px;
+  margin-top: 4px;
+  display: block;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────────
+   AFFICHAGE DES POINTS DE FIDÉLITÉ
+───────────────────────────────────────────────────────────────────────────────── */
+.sum-points {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,215,0,0.08);
+  border: 1px solid rgba(255,215,0,0.3);
+  border-radius: var(--radius);
+  padding: 8px 12px;
+  margin: 10px 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.success-points {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: rgba(255,215,0,0.08);
+  border: 1px solid rgba(255,215,0,0.3);
+  border-radius: var(--radius-lg);
+  padding: 12px 20px;
+  margin: 16px 0;
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────────
+   RESPONSIVE : MOBILE (écrans < 768px)
+   La grille passe en colonne, le résumé n'est plus collant
+───────────────────────────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .payment-grid {
+    grid-template-columns: 1fr;    /* Une seule colonne */
+  }
+  
+  .payment-summary {
+    position: static;               /* Plus collant sur mobile */
+  }
+  
+  .method-tabs {
+    flex-direction: column;        /* Onglets empilés verticalement */
+  }
+}

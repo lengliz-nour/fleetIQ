@@ -1,0 +1,602 @@
+/* ═══════════════════════════════════════════════════════════════════ */
+/* FLEETIQ — PAGE VÉHICULES  ·  v2 Professional Edition               */
+/* Cohérent avec le Design System about-professional (or + navy)      */
+/* ═══════════════════════════════════════════════════════════════════ */
+
+/* ─── VARIABLES LOCALES (pont avec le DS global) ───────────────────── */
+:root {
+  --gold: #C9962A;
+  --gold-light: #F5C842;
+  --gold-tint: rgba(201, 150, 42, .08);
+  --navy: var(--bg-dark);
+  --primary-tint: rgba(0, 71, 204, .06);
+  --primary-rim: rgba(0, 71, 204, .14);
+}
+
+/* ─── PAGE PRINCIPALE ──────────────────────────────────────────────── */
+.vehicles-page {
+  background: var(--bg-body);
+  padding-bottom: 88px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════ */
+/* LAYOUT PRINCIPAL (SIDEBAR + MAIN)                                   */
+/* ═══════════════════════════════════════════════════════════════════ */
+.vehicles-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px; /* Reduced space */
+  width: 100%;
+}
+
+/* ─── SIDEBAR ───────────────────────────────────────────────────────── */
+.vehicles-sidebar {
+  width: 240px; /* Reduced width */
+  flex-shrink: 0;
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px; /* More compact padding */
+}
+
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.sidebar-header h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin: 0;
+}
+
+.btn-reset {
+  background: none;
+  border: none;
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filter-group {
+  margin-bottom: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border-lt);
+}
+
+.filter-group:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.filter-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 12px;
+}
+
+/* Tags in sidebar */
+.filter-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-tags .tag {
+  border: 1px solid var(--border);
+  background: var(--bg-white);
+  color: var(--text-muted);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filter-tags .tag.active,
+.filter-tags .tag:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: rgba(24, 119, 242, 0.05);
+}
+
+/* Price Range */
+.price-range {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.price-range .form-input {
+  width: 100%;
+  padding: 8px;
+  font-size: 13px;
+}
+
+.price-range-sep {
+  color: var(--text-muted);
+}
+
+/* Checkboxes */
+.filter-checkboxes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.filter-checkboxes label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--text-body);
+  cursor: pointer;
+}
+
+/* ─── MAIN CONTENT ──────────────────────────────────────────────────── */
+.vehicles-main {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Search bar on top */
+.aw-search {
+  max-width: 400px;
+  width: 100%;
+}
+
+.aw-search .search-input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border-lt);
+  border-radius: 0;
+  padding-left: 36px !important;
+  font-size: 15px;
+  box-shadow: none !important;
+}
+
+.aw-search .search-input:focus {
+  border-bottom-color: var(--primary);
+}
+
+.results-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border-lt);
+}
+
+.results-count {
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+.results-count strong {
+  color: var(--text-dark);
+}
+
+/* ─── SEARCH IN SIDEBAR ────────────────────────────────────────────── */
+.search-input-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+}
+
+.search-input {
+  padding-left: 36px !important;
+  width: 100%;
+}
+
+/* ═══════════════════════════════════════════════════════════════════ */
+/* LISTE DES VÉHICULES (HORIZONTAL CARDS)                              */
+/* ═══════════════════════════════════════════════════════════════════ */
+.vehicles-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.vehicles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); /* Balanced compact cards */
+  gap: 20px;
+}
+
+/* ─── CARTE VÉHICULE (MODIFIÉ POUR MODE LISTE) ─────────────────────── */
+/* ═══════════════════════════════════════════════════════════════════ */
+/* GRILLE AUTO WORLD (GRID)                                            */
+/* ═══════════════════════════════════════════════════════════════════ */
+.aw-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); /* Balanced compact cards */
+  gap: 20px;
+}
+
+/* Sidebar tags matching Auto World */
+.filter-tags .tag.active,
+.filter-tags .tag:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: rgba(24, 119, 242, 0.05);
+}
+
+.btn-reset {
+  color: var(--primary);
+}
+
+.vehicle-price {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.vehicle-price-amount {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-dark);
+  font-family: var(--font-display);
+  letter-spacing: -.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.vehicle-price-currency {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.vehicle-price-period {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* Bouton "Réserver" */
+.vehicle-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 10px 24px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.vehicle-cta:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+/* ─── ÉTAT VIDE ──────────────────────────────────────────────────── */
+.vehicles-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 80px 24px;
+  color: var(--text-muted);
+}
+
+.vehicles-empty-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  opacity: .35;
+}
+
+.vehicles-empty h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+
+.vehicles-empty p {
+  font-size: 14px;
+  line-height: 1.7;
+  max-width: 340px;
+  margin: 0 auto;
+}
+
+/* ═══════════════════════════════════════════════════════════════════ */
+/* PAGINATION                                                          */
+/* ═══════════════════════════════════════════════════════════════════ */
+.vehicles-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin-top: 48px;
+}
+
+.page-btn {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-dark);
+  background: var(--bg-white);
+  cursor: pointer;
+  transition: border-color .18s, background .18s, color .18s;
+  text-decoration: none;
+}
+
+.page-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: var(--gold-tint);
+}
+
+.page-btn.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #fff;
+  font-weight: 700;
+}
+
+.page-btn:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ═══════════════════════════════════════════════════════════════════ */
+/* RESPONSIVE                                                          */
+/* ═══════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 1024px) {
+  .vehicles-layout {
+    flex-direction: column;
+  }
+
+  .vehicles-sidebar {
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .aw-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════ */
+/* PAGINATION MODERNE & LOAD MORE                                       */
+/* ═══════════════════════════════════════════════════════════════════ */
+.modern-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 40px;
+  padding-bottom: 20px;
+}
+
+.modern-pagination .page-btn {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f8f9fa;
+  color: #64748b;
+  font-size: 14.5px;
+  font-weight: 600;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: var(--font-display, inherit);
+}
+
+.modern-pagination .page-btn:hover:not(:disabled) {
+  background-color: #f1f5f9;
+  color: var(--text-dark);
+  border-color: #cbd5e1;
+  transform: translateY(-1px);
+}
+
+.modern-pagination .page-btn.active {
+  background-color: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+  box-shadow: 0 4px 10px rgba(24, 119, 242, 0.25);
+}
+
+.modern-pagination .page-btn:disabled {
+  background-color: #f8f9fa;
+  color: #cbd5e1;
+  border-color: #f1f5f9;
+  cursor: not-allowed;
+}
+
+.modern-pagination .page-btn.prev,
+.modern-pagination .page-btn.next {
+  font-size: 18px;
+  padding-bottom: 2px;
+}
+
+/* Load More / Afficher Plus styling */
+.load-more-container {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  margin-top: 40px !important;
+  padding-bottom: 20px !important;
+  width: 100% !important;
+}
+
+.load-more-btn {
+  padding: 10px 24px !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.3px !important;
+  border-radius: 10px !important;
+  border: none !important;
+  background: var(--primary) !important;
+  color: #ffffff !important;
+  cursor: pointer !important;
+  box-shadow: 0 4px 15px rgba(24, 119, 242, 0.2) !important;
+  transition: all 0.25s ease !important;
+}
+
+.load-more-btn:hover:not(:disabled) {
+  background: var(--primary-dark) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 25px rgba(24, 119, 242, 0.3) !important;
+}
+
+.load-more-btn:disabled {
+  opacity: 0.6 !important;
+  cursor: not-allowed !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════ */
+/* BANNIÈRE HERO (STYLE CENTRÉ & SANS ESPACE)                          */
+/* ═══════════════════════════════════════════════════════════════════ */
+.vehicles-hero {
+  position: relative;
+  width: 100vw !important;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw !important;
+  margin-right: -50vw !important;
+  margin-top: -48px !important;
+  /* Retire le padding-top de .page-inner */
+  margin-bottom: 40px;
+}
+
+.hero-image {
+  position: relative;
+  width: 100% !important;
+  height: 450px !important;
+  overflow: hidden;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 6s ease;
+}
+
+.hero-image:hover img {
+  transform: scale(1.05);
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.3) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 20px;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-badge {
+  background: #7BBDE8;
+  display: inline-block;
+  padding: 6px 18px;
+  border-radius: 30px;
+  font-size: 13px !important;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #001D39;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 12px rgba(123, 189, 232, 0.4);
+}
+
+.hero-overlay h1 {
+  font-size: 56px !important;
+  font-weight: 800;
+  color: white;
+  margin: 0 0 16px 0;
+  line-height: 1.2;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  text-align: center;
+}
+
+.hero-overlay p {
+  font-size: 18px !important;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0 auto;
+  max-width: 600px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero-image {
+    height: 350px !important;
+  }
+
+  .hero-overlay h1 {
+    font-size: 32px !important;
+  }
+
+  .hero-overlay p {
+    font-size: 14px !important;
+  }
+
+  .hero-overlay {
+    padding-left: 5%;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .hero-image {
+    height: 400px !important;
+  }
+
+  .hero-overlay h1 {
+    font-size: 42px !important;
+  }
+
+  .hero-overlay p {
+    font-size: 16px !important;
+  }
+}
