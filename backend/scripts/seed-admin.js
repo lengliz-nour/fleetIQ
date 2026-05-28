@@ -10,7 +10,7 @@ async function seed() {
   await mongoose.connect(process.env.MONGODB_URI);
   console.log(' Connected to MongoDB');
  
-  const email = process.env.ADMIN_EMAIL || 'superadmin@fleetiq.com';
+  const email = process.env.ADMIN_EMAIL || 'superadmin@fleetiq.tn';
   const motDePasse = process.env.ADMIN_PASSWORD || 'admin123';
  
   const exists = await Utilisateur.findOne({ email });

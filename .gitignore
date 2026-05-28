@@ -36,3 +36,9 @@ Thumbs.db
 *.sln
 *.sw?
 .sixth/
+
+# Generated data files
+backend/data/voitures_tunisie_with_categories.json
+backend/data/vehicle_categories_summary.json
+backend/data/CATEGORISATION_REPORT.json
+backend/data/unknown_vehicles_list.json

@@ -11,6 +11,7 @@ const express = require('express');
 const router = express.Router();
 const ctrl = require('../controllers/recommendationController');
 const { protect } = require('../middleware/auth');
+const { validatePersonalizedRecommendationsQuery } = require('../middleware/validators/recommendationValidator');
 const rateLimit = require('express-rate-limit');
 
 // Rate limit: 20 requêtes par minute par IP pour les recommandations publiques
@@ -29,6 +30,6 @@ const recommendationLimiter = rateLimit({
 router.post('/', process.env.NODE_ENV === 'test' ? (req, res, next) => next() : recommendationLimiter, ctrl.recommendationsPublic);
 
 // GET /api/recommendations/personalized — Recommandations personnalisées (auth requise)
-router.get('/personalized', protect, ctrl.recommendationsPersonalized);
+router.get('/personalized', protect, validatePersonalizedRecommendationsQuery, ctrl.recommendationsPersonalized);
 
 module.exports = router;

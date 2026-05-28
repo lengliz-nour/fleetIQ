@@ -1,0 +1,14 @@
+<svg width="400" height="300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gradCompacte" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#2196F3;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1565C0;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#gradCompacte)"/>
+  <text x="200" y="80" font-size="32" font-weight="bold" fill="white" text-anchor="middle">Compacte</text>
+  <rect x="70" y="120" width="260" height="130" fill="none" stroke="white" stroke-width="3" rx="15"/>
+  <circle cx="120" cy="210" r="18" fill="white"/>
+  <circle cx="280" cy="210" r="18" fill="white"/>
+  <text x="200" y="280" font-size="14" fill="white" text-anchor="middle" opacity="0.8">Catégorie: Compacte</text>
+</svg>

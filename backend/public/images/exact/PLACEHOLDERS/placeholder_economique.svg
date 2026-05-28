@@ -1,0 +1,14 @@
+<svg width="400" height="300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gradEconomique" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4CAF50;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2E7D32;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#gradEconomique)"/>
+  <text x="200" y="80" font-size="32" font-weight="bold" fill="white" text-anchor="middle">Économique</text>
+  <rect x="80" y="120" width="240" height="120" fill="none" stroke="white" stroke-width="3" rx="10"/>
+  <circle cx="130" cy="200" r="15" fill="white"/>
+  <circle cx="270" cy="200" r="15" fill="white"/>
+  <text x="200" y="280" font-size="14" fill="white" text-anchor="middle" opacity="0.8">Catégorie: Économique</text>
+</svg>

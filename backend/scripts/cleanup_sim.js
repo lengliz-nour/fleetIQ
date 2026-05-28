@@ -10,6 +10,12 @@ async function cleanup() {
     await mongoose.connect(process.env.MONGO_URI || process.env.MONGODB_URI);
     console.log('MongoDB connecté. Nettoyage des données de simulation...');
 
+    // Supprimer d'abord les réservations liées aux utilisateurs sim (contrainte de référence)
+    const simUsers = await Utilisateur.find({ email: /^sim_/ }).select('_id');
+    const simUserIds = simUsers.map(u => u._id);
+    const resReservations = await Reservation.deleteMany({ client: { $in: simUserIds } });
+    console.log(`Réservations sim supprimées: ${resReservations.deletedCount}`);
+
     const resVehicules = await Vehicule.deleteMany({ immatriculation: /^SIM_/ });
     console.log(`Véhicules supprimés: ${resVehicules.deletedCount}`);
 

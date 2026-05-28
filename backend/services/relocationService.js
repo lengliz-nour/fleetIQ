@@ -283,11 +283,11 @@ class RelocationService {
       );
     }
 
+    // If the requested number is greater than the actually available transferCount,
+    // reject to avoid partially fulfilling a requested mission — tests expect rejection.
     if (transferCount < count) {
-      relocation.nombreVehicules = transferCount;
-      const notePrefix = relocation.notes ? `${relocation.notes} ` : '';
-      relocation.notes = `${notePrefix}Ajusté à ${transferCount} véhicule(s) selon la disponibilité actuelle.`;
-      await relocation.save();
+      await rollbackRelocation();
+      throw makeHttpError('Surplus source insuffisant', 409);
     }
 
     const vehicleIds = [];

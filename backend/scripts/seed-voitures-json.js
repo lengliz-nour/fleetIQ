@@ -275,7 +275,13 @@ async function main() {
           return Math.round(raw * 10) / 10;
         })();
 
-        const nombreAvisInit = Math.floor(20 + Math.random() * 180); // 20..200
+        const nombreAvisInit = (() => {
+          // Déterministe: hash basé sur immat + marque pour reproductibilité
+          const seed2 = `${immat}|${marque}`;
+          let h = 0;
+          for (let i = 0; i < seed2.length; i++) h = (h * 31 + seed2.charCodeAt(i)) >>> 0;
+          return 20 + (h % 181); // 20..200
+        })();
         const ratingInit = baseRating;
 
         const vehicule = await Vehicule.create({

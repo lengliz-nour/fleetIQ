@@ -11,16 +11,13 @@ function normalizeForPath(value) {
 
 function getCategoryPlaceholder(category) {
   const cat = String(category || '').trim().toLowerCase();
-  // Placeholders : si vous n’avez pas d’images locales par catégorie,
-  // on renvoie null et le frontend tombera sur Unsplash.
-  // Vous pouvez ensuite ajouter dans backend/public/images/exact/ un dossier placeholder par catégorie.
   const map = {
-    economique: 'placeholder_economique.jpg',
-    compacte: 'placeholder_compacte.jpg',
-    berline: 'placeholder_berline.jpg',
-    SUV: 'placeholder_suv.jpg',
-    luxe: 'placeholder_luxe.jpg',
-    utilitaire: 'placeholder_utilitaire.jpg',
+    economique: 'placeholder_economique.svg',
+    compacte: 'placeholder_compacte.svg',
+    berline: 'placeholder_berline.svg',
+    suv: 'placeholder_suv.svg',
+    luxe: 'placeholder_luxe.svg',
+    utilitaire: 'placeholder_utilitaire.svg',
   };
 
   return map[cat] || null;

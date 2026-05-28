@@ -97,7 +97,6 @@ if (process.env.NODE_ENV !== 'test') {
   app.use('/api/', apiRateLimit);
 }
 
-app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 app.use('/images', express.static(path.join(__dirname, 'public/images')));
 
 try {

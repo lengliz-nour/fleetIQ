@@ -118,11 +118,11 @@ function buildScores(vehicle) {
   }
 
   if (includesAny(combined, COMPACT_KEYWORDS)) {
-    add('compacte', 3, 'matched COMPACT_KEYWORDS');
+    add('compacte', 4, 'matched COMPACT_KEYWORDS'); // augmenté de 3 → 4 pour surpasser les heuristiques tarif
   }
 
   if (includesAny(combined, ECONOMY_KEYWORDS)) {
-    add('economique', 3, 'matched ECONOMY_KEYWORDS');
+    add('economique', 4, 'matched ECONOMY_KEYWORDS'); // augmenté de 3 → 4
   }
 
   // Seuils adaptés au marché tunisien (2026)
@@ -167,6 +167,8 @@ function selectCategory(scores) {
     if (b[1] !== a[1]) return b[1] - a[1];
     return priority.indexOf(a[0]) - priority.indexOf(b[0]);
   });
+  // Si le score maximal est 0 (aucun signal trouvé), fallback à economique
+  if (entries[0][1] === 0) return 'economique';
   return entries[0][0];
 }
 
@@ -201,9 +203,11 @@ function inferNombrePlaces(vehicle = {}, category) {
   const combined = `${marque} ${modele}`.replace(/\s+/g, ' ').trim();
   const declared = Number(vehicle.nombrePlaces || 0);
 
+  // On accepte uniquement une valeur déclarée strictement positive et plausible
   if (declared >= 2 && declared <= 9) {
     return declared;
   }
+  // declared === 0 ou invalide → on ignore et on infère
 
   if (includesAny(combined, SEVEN_SEAT_KEYWORDS)) {
     return 7;

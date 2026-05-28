@@ -1,0 +1,15 @@
+<svg width="400" height="300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gradSUV" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FF9800;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#E65100;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#gradSUV)"/>
+  <text x="200" y="80" font-size="32" font-weight="bold" fill="white" text-anchor="middle">SUV</text>
+  <rect x="50" y="110" width="300" height="155" fill="none" stroke="white" stroke-width="3" rx="25"/>
+  <circle cx="100" cy="225" r="22" fill="white"/>
+  <circle cx="300" cy="225" r="22" fill="white"/>
+  <polygon points="200,100 230,130 170,130" fill="white"/>
+  <text x="200" y="280" font-size="14" fill="white" text-anchor="middle" opacity="0.8">Catégorie: SUV</text>
+</svg>

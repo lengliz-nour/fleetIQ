@@ -52,9 +52,12 @@ function buildVehicles(agences) {
 }
 
 async function cleanupSimulationData() {
-  const simClient = await Utilisateur.findOne({ email: 'sim_client@test.com' }).select('_id');
-  if (simClient) {
-    await Reservation.deleteMany({ client: simClient._id });
+  // Chercher les IDs AVANT de supprimer les utilisateurs
+  const simUsers = await Utilisateur.find({ email: new RegExp(`^${SIM_EMAIL_PREFIX}`) }).select('_id');
+  const simUserIds = simUsers.map(u => u._id);
+
+  if (simUserIds.length > 0) {
+    await Reservation.deleteMany({ client: { $in: simUserIds } });
   }
 
   await Promise.all([
@@ -241,7 +244,6 @@ async function run() {
     printReport({ aiTime, reservationTime, socketCount, rebalancingWorking });
 
     console.log('Cleaning final simulation data...');
-    await Reservation.deleteMany({ client: client._id });
     await cleanupSimulationData();
   } finally {
     if (socket) socket.disconnect();

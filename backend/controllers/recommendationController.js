@@ -75,6 +75,18 @@ exports.recommendationsPersonalized = async (req, res, next) => {
     const userId = req.user._id || req.user.id;
     const { page, ville, dateDebut, dateFin, budget, passagers, categorie, userLat, userLng } = req.query;
 
+    const parseDecimal = (value) => {
+      if (value === undefined || value === null) return null;
+      if (typeof value === 'string' && value.trim() === '') return null;
+      const parsed = Number(value);
+      return Number.isNaN(parsed) ? null : parsed;
+    };
+
+    const parseInteger = (value) => {
+      const parsed = parseDecimal(value);
+      return parsed !== null && Number.isInteger(parsed) ? parsed : null;
+    };
+
     // Fournir des valeurs par défaut pour les dates si non fournies
     const now = new Date();
     const defaultDebut = new Date(now);
@@ -83,15 +95,15 @@ exports.recommendationsPersonalized = async (req, res, next) => {
     defaultFin.setDate(defaultFin.getDate() + 3);
 
     const filters = {
-      ville: ville || null,
+      ville: ville ? String(ville).trim() : null,
       dateDebut: dateDebut || defaultDebut.toISOString().split('T')[0],
       dateFin: dateFin || defaultFin.toISOString().split('T')[0],
-      budget: budget ? Number(budget) : null,
-      passagers: passagers ? Number(passagers) : null,
-      categorie: categorie || null,
-      page: Number(page) || 1,
-      userLat: userLat ? Number(userLat) : null,
-      userLng: userLng ? Number(userLng) : null,
+      budget: parseDecimal(budget),
+      passagers: parseInteger(passagers),
+      categorie: categorie ? String(categorie).trim() : null,
+      page: parseInteger(page) || 1,
+      userLat: parseDecimal(userLat),
+      userLng: parseDecimal(userLng),
     };
 
     const result = await getPersonalizedRecommendations(userId, filters);
