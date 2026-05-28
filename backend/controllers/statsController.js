@@ -396,7 +396,7 @@ exports.getAIDashboard = async (req, res) => {
     });
   } catch (err) {
     logger.error(`getAIDashboard error: ${err.message}`, { stack: err.stack });
-    res.status(500).json({ success: false, message: err.message, stack: err.stack });
+    res.status(500).json({ success: false, message: 'Erreur serveur interne' });
   }
 };
 
@@ -508,7 +508,7 @@ exports.getDecisionEngine = async (req, res) => {
     res.json({ success: true, data: decisions, saison, generatedAt: new Date() });
   } catch (err) {
     logger.error(`getDecisionEngine error: ${err.message}`, { stack: err.stack });
-    res.status(500).json({ success: false, message: err.message });
+    res.status(500).json({ success: false, message: 'Erreur serveur interne' });
   }
 };
 
@@ -576,7 +576,7 @@ exports.simulateDemand = async (req, res) => {
     res.json({ success: true, data: simulation, saison, nbVehiculesTransferes });
   } catch (err) {
     logger.error(`simulateDemand error: ${err.message}`, { stack: err.stack });
-    res.status(500).json({ success: false, message: err.message });
+    res.status(500).json({ success: false, message: 'Erreur serveur interne' });
   }
 };
 
@@ -663,7 +663,7 @@ exports.getDemandGraph = async (req, res) => {
     });
   } catch (err) {
     logger.error(`getDemandGraph error: ${err.message}`, { stack: err.stack });
-    res.status(500).json({ success: false, message: err.message });
+    res.status(500).json({ success: false, message: 'Erreur serveur interne' });
   }
 };
 
@@ -739,7 +739,7 @@ exports.getFleetReporting = async (req, res) => {
     });
   } catch (err) {
     logger.error(`getFleetReporting error: ${err.message}`, { stack: err.stack });
-    res.status(500).json({ success: false, message: err.message });
+    res.status(500).json({ success: false, message: 'Erreur serveur interne' });
   }
 };
 
@@ -759,7 +759,7 @@ exports.simulateFleetScenarios = async (req, res) => {
     res.json({ success: true, data });
   } catch (err) {
     logger.error(`simulateFleetScenarios error: ${err.message}`, { stack: err.stack });
-    res.status(500).json({ success: false, message: err.message });
+    res.status(500).json({ success: false, message: 'Erreur serveur interne' });
   }
 };
 
