@@ -81,8 +81,11 @@ const utilisateurSchema = new mongoose.Schema({
     },
     emailNotifications: { type: Boolean, default: true },
     newsletter: { type: Boolean, default: false }
-  }
- 
+  },
+
+  // Refresh tokens for revocation on logout
+  refreshTokens: [{ type: String }]
+
 }, {
   timestamps: true,
   discriminatorKey: 'role'

@@ -90,10 +90,13 @@ exports.register = async (req, res) => {
       status: 'approved',
     });
 
+    const refreshToken = generateRefreshToken(user._id);
+    await Utilisateur.findByIdAndUpdate(user._id, { $push: { refreshTokens: refreshToken } });
+
     res.status(201).json({
       success: true,
       token: generateToken(user._id),
-      refreshToken: generateRefreshToken(user._id),
+      refreshToken,
       user: userPayload(user),
     });
   } catch (err) {
@@ -191,10 +194,13 @@ exports.login = async (req, res) => {
       });
     }
 
+    const refreshToken = generateRefreshToken(user._id);
+    await Utilisateur.findByIdAndUpdate(user._id, { $push: { refreshTokens: refreshToken } });
+
     res.json({
       success: true,
       token: generateToken(user._id),
-      refreshToken: generateRefreshToken(user._id),
+      refreshToken,
       user: userPayload(user),
     });
   } catch (err) {
@@ -204,11 +210,12 @@ exports.login = async (req, res) => {
 
 /**
  * Renouvellement du token d'accès via le refresh token.
+ * Vérifie que le token n'a pas été révoqué à la déconnexion.
  * @route POST /api/auth/refresh
  * @param {Object} req - Objet de la requête Express (refreshToken)
  * @param {Object} res - Objet de la réponse Express
  * @returns {Object} 200 - Nouveau token d'accès généré
- * @returns {Object} 401 - Refresh token invalide, expiré ou manquant
+ * @returns {Object} 401 - Refresh token invalide, expiré, manquant ou révoqué
  */
 exports.refreshToken = async (req, res) => {
   try {
@@ -221,6 +228,10 @@ exports.refreshToken = async (req, res) => {
     const user = await Utilisateur.findById(decoded.id).populate('agence', 'nom ville');
     if (!user) {
       return res.status(401).json({ success: false, message: 'Utilisateur non trouve' });
+    }
+
+    if (!user.refreshTokens || !user.refreshTokens.includes(refreshToken)) {
+      return res.status(401).json({ success: false, message: 'Refresh token revoque ou invalide' });
     }
 
     res.json({ success: true, token: generateToken(user._id), user: userPayload(user) });
@@ -286,15 +297,56 @@ exports.updatePassword = async (req, res) => {
       return res.status(400).json({ success: false, message: 'Les mots de passe sont requis' });
     }
 
+    if (typeof newPassword !== 'string' || newPassword.length < 8) {
+      return res.status(400).json({
+        success: false,
+        message: 'Le mot de passe doit contenir au moins 8 caractères'
+      });
+    }
+
+
     const user = await Utilisateur.findById(req.user._id).select('+motDePasse');
     if (!(await user.matchPassword(currentPassword))) {
       return res.status(401).json({ success: false, message: 'Mot de passe actuel incorrect' });
+    }
+
+    // Validation minimale de la force du mot de passe (évite les mots de passe trop courts)
+    if (String(newPassword).length < 8) {
+      return res.status(400).json({
+        success: false,
+        message: 'Le mot de passe doit contenir au moins 8 caractères'
+      });
     }
 
     user.motDePasse = newPassword;
     await user.save();
 
     res.json({ success: true, message: 'Mot de passe mis à jour avec succès' });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+};
+
+/**
+ * Déconnexion et révocation du refresh token.
+ * Invalide le refresh token pour empêcher son réutilisation.
+ * @route POST /api/auth/logout
+ * @param {Object} req - Objet de la requête Express (body: refreshToken)
+ * @param {Object} res - Objet de la réponse Express
+ * @returns {Object} 200 - Déconnexion réussie
+ */
+exports.logout = async (req, res) => {
+  try {
+    const { refreshToken } = req.body;
+
+    if (refreshToken && req.user) {
+      await Utilisateur.findByIdAndUpdate(
+        req.user._id,
+        { $pull: { refreshTokens: refreshToken } }
+      );
+    }
+
+    res.json({ success: true, message: 'Déconnexion réussie' });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
   }

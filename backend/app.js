@@ -28,8 +28,10 @@ const defaultPricingConfig = Object.freeze({
   caution: 500,
 });
 
+// TODO: Persist pricingConfig to database or .env on server restart instead of resetting on restart
 let pricingConfig = { ...defaultPricingConfig };
 
+// TODO: Move hardcoded promo codes to MongoDB collection for dynamic management
 const promoCodes = [
   { code: 'WELCOME10', reductionPct: 10, actif: true },
   { code: 'FIDELITE5', reductionPct: 5, actif: true },
