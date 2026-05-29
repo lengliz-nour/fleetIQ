@@ -44,8 +44,9 @@ const vehiculeSchema = new mongoose.Schema({
   carburant: { type: String, enum: ['essence', 'diesel', 'electrique', 'hybride'], default: 'essence' },
   rating: { type: Number, default: 0, min: 0, max: 5 },
   nombreAvis: { type: Number, default: 0 },
-  État: { type: String, enum: ['Excellent','Très bon','Bon','Moyen'], default: 'Bon' },
+  // Champ qualité état (corrige doublon accenté)
   état: { type: String, enum: ['Excellent','Très bon','Bon','Moyen'], default: 'Bon' },
+
 
   // Localisation actuelle
   agenceActuelle: { type: mongoose.Schema.Types.ObjectId, ref: 'Agence' },

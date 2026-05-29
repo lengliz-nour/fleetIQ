@@ -92,8 +92,30 @@ exports.createReservation = async (req, res) => {
         message: 'Champs obligatoires: vehicule, agenceDepart, dateDeb, dateFin'
       });
     }
+
+    // Validation stricte des ObjectId et dates côté contrôleur
+    if (!mongoose.Types.ObjectId.isValid(vehicule) || !mongoose.Types.ObjectId.isValid(agenceDepart)) {
+      return res.status(400).json({ success: false, message: 'ID invalide' });
+    }
+    if (agenceRetour && !mongoose.Types.ObjectId.isValid(agenceRetour)) {
+      return res.status(400).json({ success: false, message: 'ID invalide' });
+    }
  
+    const dateDebutObj = new Date(dateDeb);
+    const dateFinObj = new Date(dateFin);
+
+    if (Number.isNaN(dateDebutObj.getTime()) || Number.isNaN(dateFinObj.getTime())) {
+      return res.status(400).json({ success: false, message: 'Dates invalides' });
+    }
+    if (dateDebutObj < new Date()) {
+      return res.status(400).json({ success: false, message: 'La date de début ne peut pas être dans le passé' });
+    }
+    if (dateFinObj <= dateDebutObj) {
+      return res.status(400).json({ success: false, message: 'La date de fin doit être après la date de début' });
+    }
+
     const vehiculeDoc = await Vehicule.findById(vehicule);
+
     if (!vehiculeDoc)
       return res.status(404).json({ success: false, message: 'Véhicule non trouvé' });
  
@@ -129,9 +151,8 @@ exports.createReservation = async (req, res) => {
       fraisOneWay = await Ville.calculerFraisOneWay(agenceDepartDoc.ville, agenceRetourDoc.ville);
     }
  
-    const dateDebutObj = new Date(dateDeb);
-    const dateFinObj = new Date(dateFin);
     const jours = Math.max(Math.ceil((dateFinObj - dateDebutObj) / 86400000), 1);
+
     const tarifJournalier = Math.max(1, Math.round(Number(vehiculeDoc.tarifJour) || 0));
     const { prixBase, prixTotal } = PricingService.calculateReservationPrice(
       vehiculeDoc.tarifJour,

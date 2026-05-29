@@ -116,13 +116,18 @@ exports.createPaiement = async (req, res) => {
       return res.status(403).json({ success: false, message: 'Accès refusé' });
     }
 
-    const existing = await Paiement.findOne({ reservation: reservationId, statut: 'paye' });
-    if (existing) {
-      return res.status(400).json({ success: false, message: 'Cette réservation est déjà payée' });
-    }
-
     const isImmediate = methode === 'carte' || methode === 'konnect';
     const initialStatut = isImmediate ? 'paye' : 'en_attente';
+
+    // Anti-double paiement (même scénario que les tests)
+    // On conserve un check de cohérence avant l'insertion, et le verrou DB (index partiel unique)
+    // protège aussi en cas de concurrence.
+    if (initialStatut === 'paye') {
+      const existing = await Paiement.findOne({ reservation: reservationId, statut: 'paye' });
+      if (existing) {
+        return res.status(400).json({ success: false, message: 'Cette réservation est déjà payée' });
+      }
+    }
 
     const paiement = await Paiement.create({
       reservation: reservationId,
@@ -132,6 +137,7 @@ exports.createPaiement = async (req, res) => {
       transactionID: uuidv4(),
       details: details || {},
     });
+
 
     if (isImmediate) {
       reservation.statut = 'confirmee';
@@ -144,6 +150,10 @@ exports.createPaiement = async (req, res) => {
 
     res.status(201).json({ success: true, data: paiement });
   } catch (err) {
+    // Si l'index partiel unique bloque un double paiement
+    if (err && err.code === 11000) {
+      return res.status(400).json({ success: false, message: 'Cette réservation est déjà payée' });
+    }
     res.status(500).json({ success: false, message: err.message });
   }
 };

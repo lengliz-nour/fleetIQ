@@ -39,15 +39,16 @@ async function main() {
   const dataDir = path.join(backendDir, 'data');
   const constantsDir = path.join(backendDir, 'constants');
   const scriptsDir = path.join(backendDir, 'scripts');
+  const deprecatedDir = path.join(scriptsDir, 'deprecated');
 
   const failures = [];
   const warnings = [];
 
   // 1) Categorisation dependency chain files
   const requiredScripts = [
-    path.join(scriptsDir, 'analyzeVehicleCategories.js'),
-    path.join(scriptsDir, 'findUnknownVehicles.js'),
-    path.join(scriptsDir, 'generateCategorisationReport.js'),
+    path.join(deprecatedDir, 'analyzeVehicleCategories.js'),
+    path.join(deprecatedDir, 'findUnknownVehicles.js'),
+    path.join(deprecatedDir, 'generateCategorisationReport.js'),
   ];
 
   requiredScripts.forEach((p) => {
@@ -111,9 +112,9 @@ async function main() {
 
   console.log('');
   console.log('Run order for categories chain:');
-  console.log('  node scripts/analyzeVehicleCategories.js');
-  console.log('  node scripts/findUnknownVehicles.js');
-  console.log('  node scripts/generateCategorisationReport.js');
+  console.log('  node scripts/deprecated/analyzeVehicleCategories.js');
+  console.log('  node scripts/deprecated/findUnknownVehicles.js');
+  console.log('  node scripts/deprecated/generateCategorisationReport.js');
 
   if (failures.length) {
     process.exit(1);
@@ -125,4 +126,3 @@ main().catch((err) => {
   console.error('❌ validate-system error:', err);
   process.exit(1);
 });
-

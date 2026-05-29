@@ -83,7 +83,7 @@ exports.getDashboard = async (req, res, next) => {
       agenceId ? Promise.resolve(1) : Agence.countDocuments(),
       Incident.countDocuments({ statut: { $in: ['declare', 'en_cours'] } }),
       Paiement.aggregate([
-        { $match: { statut: 'paye' } },
+        { $match: { statut: { $in: ['paye', 'confirme'] } } },
         { $group: { _id: null, total: { $sum: '$montant' } } }
       ])
     ]);
@@ -92,7 +92,7 @@ exports.getDashboard = async (req, res, next) => {
     sixMonthsAgo.setMonth(sixMonthsAgo.getMonth() - 6);
 
     const revenusParMois = await Paiement.aggregate([
-      { $match: { statut: 'paye', createdAt: { $gte: sixMonthsAgo } } },
+      { $match: { statut: { $in: ['paye', 'confirme'] }, createdAt: { $gte: sixMonthsAgo } } },
       {
         $group: {
           _id: { mois: { $month: '$createdAt' }, annee: { $year: '$createdAt' } },

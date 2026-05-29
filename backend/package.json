@@ -12,7 +12,7 @@
     "seed:villes": "node scripts/seed-villes.js",
     "validate": "node scripts/validate-system.js",
     "seed:categories": "node scripts/deprecated/analyzeVehicleCategories.js && node scripts/deprecated/findUnknownVehicles.js && node scripts/deprecated/generateCategorisationReport.js",
-    "seed:all": "npm run validate && npm run seed:admin && npm run seed:demo && npm run seed:villes",
+    "seed:all": "npm run validate && npm run seed && npm run seed:admin && npm run seed:demo && npm run seed:villes",
     "test": "jest --runInBand --setupFilesAfterEnv ./test/jest.setup.js",
     "lint": "eslint .",
     "lint:recommendation": "eslint services/recommendation/*.js scripts/vehicleClassification.js"

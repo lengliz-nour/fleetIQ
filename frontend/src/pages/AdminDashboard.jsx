@@ -900,7 +900,7 @@ export default function AdminDashboard() {
     reservations: reservations.length,
     pending: reservations.filter(r => r.statut === 'en_attente').length,
     revenue: paiements.filter(p => p.statut === 'paye' || p.statut === 'confirme').reduce((s, p) => s + (Number(p.montant) || 0), 0),
-    incidents: incidents.filter(i => i.statut === 'declare').length,
+    incidents: incidents.filter(i => ['declare', 'en_cours'].includes(i.statut)).length,
     clients: clients.length,
     paiementsEnAttente: paiements.filter(p => p.statut === 'en_attente').length,
   };

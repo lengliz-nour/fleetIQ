@@ -19,10 +19,15 @@ const paiementSchema = new mongoose.Schema({
   montant: { type: Number, required: true },
   datePaiement: { type: Date, default: Date.now },
   methode: { type: String, enum: ['carte', 'especes', 'virement', 'konnect'], required: true },
-  statut: { type: String, enum: ['en_attente', 'paye', 'rembourse', 'echoue'], default: 'en_attente' },
+  statut: { type: String, enum: ['en_attente', 'paye', 'confirme', 'rembourse', 'echoue'], default: 'en_attente' },
+  // Transaction ID unique (carte/stripe etc.)
   transactionID: { type: String, unique: true, sparse: true },
   details: { type: mongoose.Schema.Types.Mixed }
 }, { timestamps: true });
+
+// Empêche les paiements dupliqués pour une même réservation quand le statut est 'paye'
+// MongoDB partial unique index: { reservation: 1 } unique seulement pour { statut: 'paye' }
+paiementSchema.index({ reservation: 1 }, { unique: true, partialFilterExpression: { statut: 'paye' } });
 
 paiementSchema.methods.rembourser = function () {
   this.statut = 'rembourse';

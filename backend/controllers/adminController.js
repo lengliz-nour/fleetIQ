@@ -246,9 +246,25 @@ exports.updateUser = async (req, res) => {
   try {
     const { nom, prenom, email, role, telephone } = req.body;
 
+    // Whitelist de rôles modifiables pour éviter l'escalade de privilèges.
+    const reqRole = req.user?.role;
+    const allowedRoles = reqRole === 'superadmin' ? ['admin', 'client'] : [];
+
+    if (role !== undefined && role !== null) {
+      if (!allowedRoles.includes(role)) {
+        return res.status(403).json({
+          success: false,
+          message: 'Modification de rôle non autorisée'
+        });
+      }
+    }
+
+    const update = { nom, prenom, email, telephone };
+    if (role !== undefined && role !== null) update.role = role;
+
     const user = await Utilisateur.findByIdAndUpdate(
       req.params.id,
-      { nom, prenom, email, role, telephone },
+      update,
       { new: true, runValidators: true }
     ).select('-motDePasse').populate('agence', 'nom ville');
 
@@ -329,7 +345,7 @@ exports.getSystemOverview = async (req, res) => {
         total: await Vehicule.countDocuments(),
         disponibles: await Vehicule.countDocuments({ statut: 'disponible' }),
         reserves: await Vehicule.countDocuments({
-          statut: { $in: ['reserve', 'louee'] }
+          statut: 'reserve'
         }),
         loues: await Vehicule.countDocuments({ statut: 'louee' })
       },
